@@ -3,6 +3,9 @@ extends Node
 # Cada puerta se abre SOLO cuando el héroe derrota a TODOS los esqueletos de la sala que tiene
 # asignada en "sala_requerida". Las salas se encadenan, así que las puertas se abren una tras otra
 # y la última en abrirse es la del jefe.
+#
+# Salas con puzzle (sala_tematica.gd): además de los esqueletos, la sala tiene que tener
+# su puzzle resuelto. Una sala sin el método puzzle_completo() solo pide los esqueletos.
 
 @export var mensaje_jefe := "¡Se abrió la puerta del Rey Esqueleto!"
 
@@ -35,6 +38,8 @@ func _iniciar() -> void:
 					vivos += 1
 			_restantes[sala] = vivos
 		p.bloqueada.connect(_on_bloqueada.bind(p))
+		if sala.has_signal("puzzle_resuelto") and not sala.puzzle_resuelto.is_connected(_on_puzzle):
+			sala.puzzle_resuelto.connect(_on_puzzle)
 
 	for e in esqueletos:
 		e.murio.connect(_on_murio.bind(e))
@@ -53,10 +58,27 @@ func _on_murio(esqueleto: Node) -> void:
 	_actualizar_contador()
 
 
-# Abre las puertas cuya sala ya no tiene esqueletos vivos.
+func _on_puzzle() -> void:
+	_revisar()
+	_actualizar_contador()
+
+
+# ¿La sala no tiene puzzle, o ya está resuelto?
+func _puzzle_ok(sala: Node) -> bool:
+	if sala.has_method("puzzle_completo"):
+		return sala.puzzle_completo()
+	return true
+
+
+func _pista(sala: Node) -> String:
+	var pista = sala.get("pista_puerta")
+	return str(pista) if pista != null and str(pista) != "" else "resuelve el puzzle de la sala"
+
+
+# Abre las puertas cuya sala ya no tiene esqueletos vivos (y cuyo puzzle, si lo hay, está resuelto).
 func _revisar() -> void:
 	for p in _puertas:
-		if p.cerrada and _sala_de.has(p) and _restantes[_sala_de[p]] <= 0:
+		if p.cerrada and _sala_de.has(p) and _restantes[_sala_de[p]] <= 0 and _puzzle_ok(_sala_de[p]):
 			p.abrir()
 			if p.es_jefe:
 				_avisar(mensaje_jefe)
@@ -69,9 +91,17 @@ func _on_bloqueada(p: Node) -> void:
 	if ahora - _ultimo_aviso < 3.0 or not _sala_de.has(p):
 		return
 	_ultimo_aviso = ahora
-	var faltan: int = _restantes[_sala_de[p]]
-	_avisar("Puerta sellada: derrota a " + str(faltan) + (" esqueleto" if faltan == 1 else " esqueletos")
-		+ " de " + p.nombre_requisito)
+	var sala = _sala_de[p]
+	var faltan: int = _restantes[sala]
+	var puzzle_pendiente := not _puzzle_ok(sala)
+	if faltan <= 0:
+		_avisar("Puerta sellada: " + _pista(sala))
+		return
+	var texto: String = "Puerta sellada: derrota a " + str(faltan) + (" esqueleto" if faltan == 1 else " esqueletos") \
+		+ " de " + p.nombre_requisito
+	if puzzle_pendiente:
+		texto += " y resuelve su puzzle"
+	_avisar(texto)
 
 
 func _avisar(texto: String) -> void:
@@ -117,6 +147,12 @@ func _actualizar_contador() -> void:
 		texto = "¡Todas las puertas abiertas! Ve por el Rey Esqueleto"
 		_etiqueta.add_theme_color_override("font_color", Color("#F2A33A"))
 	elif _sala_de.has(siguiente):
-		var n: int = _restantes[_sala_de[siguiente]]
-		texto += "\nQuedan " + str(n) + (" esqueleto" if n == 1 else " esqueletos") + " en " + siguiente.nombre_requisito
+		var sala = _sala_de[siguiente]
+		var n: int = _restantes[sala]
+		if n > 0:
+			texto += "\nQuedan " + str(n) + (" esqueleto" if n == 1 else " esqueletos") + " en " + siguiente.nombre_requisito
+			if not _puzzle_ok(sala):
+				texto += " · puzzle pendiente"
+		elif not _puzzle_ok(sala):
+			texto += "\nFalta el puzzle: " + _pista(sala)
 	_etiqueta.text = texto

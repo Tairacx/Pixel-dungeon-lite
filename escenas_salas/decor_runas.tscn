@@ -1,0 +1,544 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.5412, 0.4235, 1, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.5412, 0.4235, 1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_2"]
+inner_radius = 3.3
+outer_radius = 3.45
+rings = 32
+ring_segments = 4
+
+[sub_resource type="TorusMesh" id="TorusMesh_3"]
+inner_radius = 1.1
+outer_radius = 1.22
+rings = 32
+ring_segments = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.1, 0.03, 2.0941)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.1804, 0.1922, 0.3137, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(1.1, 0.04, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.9098, 0.2706, 0.2353, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.9098, 0.2706, 0.2353, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_12"]
+top_radius = 0.3
+bottom_radius = 0.38
+height = 0.9
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_13"]
+radius = 0.38
+height = 0.9
+
+[sub_resource type="SphereMesh" id="SphereMesh_14"]
+radius = 0.26
+height = 0.78
+radial_segments = 4
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15"]
+albedo_color = Color(0.9098, 0.2706, 0.2353, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.9098, 0.2706, 0.2353, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16"]
+albedo_color = Color(0.2902, 0.549, 0.949, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.2902, 0.549, 0.949, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17"]
+albedo_color = Color(0.2902, 0.549, 0.949, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.2902, 0.549, 0.949, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18"]
+albedo_color = Color(0.2745, 0.8392, 0.4784, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.2745, 0.8392, 0.4784, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_19"]
+albedo_color = Color(0.2745, 0.8392, 0.4784, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.2745, 0.8392, 0.4784, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20"]
+albedo_color = Color(0.949, 0.8235, 0.2902, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.949, 0.8235, 0.2902, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21"]
+albedo_color = Color(0.949, 0.8235, 0.2902, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.949, 0.8235, 0.2902, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22"]
+albedo_color = Color(0.2314, 0.2471, 0.4, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_23"]
+top_radius = 0.85
+bottom_radius = 0.95
+height = 0.3
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_24"]
+top_radius = 0.35
+bottom_radius = 0.45
+height = 0.55
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_25"]
+radius = 0.9
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_26"]
+albedo_color = Color(0.7882, 0.7216, 1, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.7882, 0.7216, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_27"]
+radius = 0.22
+height = 0.44
+radial_segments = 10
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28"]
+albedo_color = Color(0.1686, 0.1804, 0.2941, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_29"]
+albedo_color = Color(0.5412, 0.4235, 1, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.5412, 0.4235, 1, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.7, 1.6, 0.7)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_31"]
+radius = 0.4
+height = 1.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(0.36, 0.06, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+size = Vector3(0.08, 0.35, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_45"]
+size = Vector3(0.28, 0.07, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_47"]
+size = Vector3(0.08, 0.53, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_50"]
+size = Vector3(0.08, 0.71, 0.03)
+
+[node name="Decorado" type="Node3D"]
+
+[node name="Anillos" type="Node3D" parent="."]
+
+[node name="Anillo" type="MeshInstance3D" parent="Anillos"]
+transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("TorusMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Anillo_4" type="MeshInstance3D" parent="Anillos"]
+transform = Transform3D(1, 0, 0, 0, 0.15, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("TorusMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Linea" type="MeshInstance3D" parent="Anillos"]
+transform = Transform3D(-0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, -0.7071, -1.2, 0.03, -1.2)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Linea_6" type="MeshInstance3D" parent="Anillos"]
+transform = Transform3D(-0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, -0.7071, 1.2, 0.03, -1.2)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Linea_7" type="MeshInstance3D" parent="Anillos"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 1.2, 0.03, 1.2)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Linea_8" type="MeshInstance3D" parent="Anillos"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, -1.2, 0.03, 1.2)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Pilar0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.4)
+
+[node name="Baldosa" type="MeshInstance3D" parent="Pilar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Base" type="MeshInstance3D" parent="Pilar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_12")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Colision" type="StaticBody3D" parent="Pilar0"]
+
+[node name="Colision" type="CollisionShape3D" parent="Pilar0/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_13")
+
+[node name="Runa" type="MeshInstance3D" parent="Pilar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("SphereMesh_14")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Luz" type="OmniLight3D" parent="Pilar0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(0.9098, 0.2706, 0.2353, 1)
+light_energy = 2.6
+omni_range = 4.5
+omni_attenuation = 2.0
+visible = false
+
+[node name="Pilar1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -2.4)
+
+[node name="Baldosa" type="MeshInstance3D" parent="Pilar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Base" type="MeshInstance3D" parent="Pilar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_12")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Colision" type="StaticBody3D" parent="Pilar1"]
+
+[node name="Colision" type="CollisionShape3D" parent="Pilar1/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_13")
+
+[node name="Runa" type="MeshInstance3D" parent="Pilar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("SphereMesh_14")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Luz" type="OmniLight3D" parent="Pilar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(0.2902, 0.549, 0.949, 1)
+light_energy = 2.6
+omni_range = 4.5
+omni_attenuation = 2.0
+visible = false
+
+[node name="Pilar2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 2.4)
+
+[node name="Baldosa" type="MeshInstance3D" parent="Pilar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("StandardMaterial3D_18")
+
+[node name="Base" type="MeshInstance3D" parent="Pilar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_12")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Colision" type="StaticBody3D" parent="Pilar2"]
+
+[node name="Colision" type="CollisionShape3D" parent="Pilar2/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_13")
+
+[node name="Runa" type="MeshInstance3D" parent="Pilar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("SphereMesh_14")
+material_override = SubResource("StandardMaterial3D_19")
+
+[node name="Luz" type="OmniLight3D" parent="Pilar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(0.2745, 0.8392, 0.4784, 1)
+light_energy = 2.6
+omni_range = 4.5
+omni_attenuation = 2.0
+visible = false
+
+[node name="Pilar3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 2.4)
+
+[node name="Baldosa" type="MeshInstance3D" parent="Pilar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("BoxMesh_10")
+material_override = SubResource("StandardMaterial3D_20")
+
+[node name="Base" type="MeshInstance3D" parent="Pilar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_12")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Colision" type="StaticBody3D" parent="Pilar3"]
+
+[node name="Colision" type="CollisionShape3D" parent="Pilar3/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_13")
+
+[node name="Runa" type="MeshInstance3D" parent="Pilar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("SphereMesh_14")
+material_override = SubResource("StandardMaterial3D_21")
+
+[node name="Luz" type="OmniLight3D" parent="Pilar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+light_color = Color(0.949, 0.8235, 0.2902, 1)
+light_energy = 2.6
+omni_range = 4.5
+omni_attenuation = 2.0
+visible = false
+
+[node name="Altar" type="Node3D" parent="."]
+
+[node name="Base" type="MeshInstance3D" parent="Altar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_23")
+material_override = SubResource("StandardMaterial3D_22")
+
+[node name="Columna" type="MeshInstance3D" parent="Altar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("CylinderMesh_24")
+material_override = SubResource("StandardMaterial3D_22")
+
+[node name="Colision" type="StaticBody3D" parent="Altar"]
+
+[node name="Colision" type="CollisionShape3D" parent="Altar/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("CylinderShape3D_25")
+
+[node name="Orbe" type="MeshInstance3D" parent="Altar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("SphereMesh_27")
+material_override = SubResource("StandardMaterial3D_26")
+
+[node name="Obeliscos" type="Node3D" parent="."]
+
+[node name="Obelisco" type="Node3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -5.4)
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Obeliscos/Obelisco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_28")
+
+[node name="Colision" type="StaticBody3D" parent="Obeliscos/Obelisco"]
+
+[node name="Colision" type="CollisionShape3D" parent="Obeliscos/Obelisco/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_31")
+
+[node name="Glifo" type="MeshInstance3D" parent="Obeliscos/Obelisco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_33" type="MeshInstance3D" parent="Obeliscos/Obelisco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_34" type="MeshInstance3D" parent="Obeliscos/Obelisco"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Obelisco_35" type="Node3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -5.4)
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Obeliscos/Obelisco_35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_28")
+
+[node name="Colision" type="StaticBody3D" parent="Obeliscos/Obelisco_35"]
+
+[node name="Colision" type="CollisionShape3D" parent="Obeliscos/Obelisco_35/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_31")
+
+[node name="Glifo" type="MeshInstance3D" parent="Obeliscos/Obelisco_35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_36" type="MeshInstance3D" parent="Obeliscos/Obelisco_35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_37" type="MeshInstance3D" parent="Obeliscos/Obelisco_35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Obelisco_38" type="Node3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 2.6)
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Obeliscos/Obelisco_38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_28")
+
+[node name="Colision" type="StaticBody3D" parent="Obeliscos/Obelisco_38"]
+
+[node name="Colision" type="CollisionShape3D" parent="Obeliscos/Obelisco_38/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_31")
+
+[node name="Glifo" type="MeshInstance3D" parent="Obeliscos/Obelisco_38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_39" type="MeshInstance3D" parent="Obeliscos/Obelisco_38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_40" type="MeshInstance3D" parent="Obeliscos/Obelisco_38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Obelisco_41" type="Node3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -2.6)
+
+[node name="Cuerpo" type="MeshInstance3D" parent="Obeliscos/Obelisco_41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_28")
+
+[node name="Colision" type="StaticBody3D" parent="Obeliscos/Obelisco_41"]
+
+[node name="Colision" type="CollisionShape3D" parent="Obeliscos/Obelisco_41/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CylinderShape3D_31")
+
+[node name="Glifo" type="MeshInstance3D" parent="Obeliscos/Obelisco_41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_42" type="MeshInstance3D" parent="Obeliscos/Obelisco_41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="Glifo_43" type="MeshInstance3D" parent="Obeliscos/Obelisco_41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("BoxMesh_32")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.6, -5.97)
+mesh = SubResource("BoxMesh_44")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_46" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 1.775, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_48" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.6, -5.97)
+mesh = SubResource("BoxMesh_47")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_49" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 1.865, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_51" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.6, -5.97)
+mesh = SubResource("BoxMesh_50")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_52" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.955, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_53" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5.97)
+mesh = SubResource("BoxMesh_44")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_54" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.775, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_55" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.6, -5.97)
+mesh = SubResource("BoxMesh_47")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_56" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.865, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_57" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.6, -5.97)
+mesh = SubResource("BoxMesh_50")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_58" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 1.955, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_59" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.6, -5.97)
+mesh = SubResource("BoxMesh_44")
+material_override = SubResource("StandardMaterial3D_29")
+
+[node name="GlifoPared_60" type="MeshInstance3D" parent="Obeliscos"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.775, -5.97)
+mesh = SubResource("BoxMesh_45")
+material_override = SubResource("StandardMaterial3D_29")
