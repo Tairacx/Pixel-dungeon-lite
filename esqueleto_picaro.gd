@@ -6,10 +6,10 @@ extends "res://esqueleto_pequeno.gd"
 # corazón mientras dura.
 
 @export_group("Embestida")
-@export_range(0.0, 1.0, 0.05) var probabilidad_embestida := 0.4
-@export var cooldown_embestida := 6.0        # s entre intentos de embestida
+@export_range(0.0, 1.0, 0.05) var probabilidad_embestida := 0.6
+@export var cooldown_embestida := 3.5        # s entre intentos de embestida
 @export var distancia_embestida := 8.0       # m: solo embiste si el héroe está más cerca que esto
-@export var rapidez_embestida := 9.0         # m/s del embestón
+@export var rapidez_embestida := 10.5        # m/s del embestón
 @export var aviso_embestida := 0.3           # s quieto antes de lanzarse (para poder esquivar)
 @export var retirada_fallida := 0.6          # s que se aparta si la embestida no pegó
 @export_group("Flanqueo")
@@ -91,9 +91,8 @@ func _cargar() -> void:
 
 func _lanzarse() -> void:
 	aturdido = 0.0   # el wind-up ya cumplió su función: que no se congele tras la embestida
-	# La duración sale de la distancia real: 0.35 s fijos a 9 m/s son 3.15 m, y la
-	# embestida se dispara hasta a 8 m, así que se quedaba corta. El tope evita
-	# que una carga lejana se vuelva un viaje eterno.
+	# La duración sale de la distancia real (tope 0.2-0.9 s): a 10.5 m/s una carga
+	# de 8 m ronda los 0.7 s, así que ni se queda corta ni se vuelve eterna.
 	var recorrido := maxf(_distancia() - distancia_golpe * 0.5, 0.4)
 	_embistiendo = clampf(recorrido / maxf(rapidez_embestida, 0.01), 0.2, 0.9)
 	_dist_min = _distancia()

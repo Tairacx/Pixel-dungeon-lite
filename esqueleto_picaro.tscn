@@ -15,11 +15,11 @@ radius = 0.6
 [node name="EsqueletoPicaro" type="CharacterBody3D"]
 script = ExtResource("1_script")
 vida_maxima = 3
-rapidez = 2.4
+rapidez = 3.4
 radio_ver = 7.0
 radio_perder = 10.0
-aturdimiento = 0.35
-tiempo_ataque = 1.5
+aturdimiento = 0.3
+tiempo_ataque = 1.0
 angulo_flanqueo = 55.0
 retirada_fallida = 0.6
 

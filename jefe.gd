@@ -384,8 +384,11 @@ func recibir_golpe(danio: int) -> void:
 		_curacion_usada = true
 		vida = _vida_curacion()
 		_feedback_curacion()
-		print("jefe: segunda oportunidad -> ", vida, " / ", vida_maxima)
-	print("jefe: ", vida, " / ", vida_maxima)
+		if OS.is_debug_build():
+			print("jefe: segunda oportunidad -> ", vida, " / ", vida_maxima)
+	if OS.is_debug_build():
+		print("jefe: ", vida, " / ", vida_maxima)
+	FlashDanio.aplicar(get_node_or_null("Modelo"))   # feedback visual del golpe (no tenía ninguno)
 	vida_cambiada.emit(vida, vida_maxima)
 	aturdir(aturdimiento)
 	if vida == 0:

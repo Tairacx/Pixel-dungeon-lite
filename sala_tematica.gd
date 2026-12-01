@@ -23,6 +23,11 @@ signal evento(posicion: Vector3)    # SistemaEventos (grupo "disparadores") hace
 const AVISO_TRAMPA := 0.9      # s que la trampa avisa antes de dañar
 const ACTIVA_TRAMPA := 0.8     # s que la trampa está activa
 
+# Lejanía: sin héroe cerca, la sala no procesa (parpadeos, trampas, interacciones).
+# Ahorra el _process de las 5 salas cuando el héroe está en otra punta del nivel.
+const CERCA_SALA := 28.0   # m: por debajo, la sala procesa
+const LEJOS_SALA := 31.0   # m: por encima, se pausa (histéresis para no oscilar)
+
 var resuelto := false
 
 var _jugador: Node3D
@@ -43,6 +48,31 @@ func _ready() -> void:
 	_crear_avisos()
 	_crear_zona_entrada()
 	_construir()
+	_arrancar_vigilancia()
+
+
+# Timer barato (2 revisiones por segundo): enciende/apaga el _process según la
+# distancia plana del héroe al centro de la sala. Con el héroe lejos las trampas
+# quedan congeladas en su fase (son funciones del tiempo acumulado acá, no del
+# reloj del juego), así que al volver siguen justo donde estaban: nada injusto.
+func _arrancar_vigilancia() -> void:
+	var t := Timer.new()
+	t.wait_time = 0.5
+	t.timeout.connect(_vigilar_lejania)
+	add_child(t)
+	t.start()
+
+
+func _vigilar_lejania() -> void:
+	if _jugador == null or not is_instance_valid(_jugador):
+		_jugador = get_tree().get_first_node_in_group("jugador") as Node3D
+		if _jugador == null:
+			return   # menú o carga: la escena se recarga sola, no hay nada que vigilar
+	var d := global_position.distance_to(_jugador.global_position)
+	if not is_processing() and d < CERCA_SALA:
+		set_process(true)
+	elif is_processing() and d > LEJOS_SALA:
+		set_process(false)
 
 
 func _process(delta: float) -> void:

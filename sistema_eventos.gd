@@ -20,6 +20,7 @@ extends Node
 
 var variable := 0.0                # de 0 a 1: 0 = tranquilo, 1 = peligro
 var corazones := 5.0
+var _t_variable := 0.0              # acumulador del throttle de LuzCorazones
 
 
 func _ready() -> void:
@@ -34,15 +35,22 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# Nivel 2: el destello decae hacia 0
+	# Nivel 2: el destello decae hacia 0 (sigue por cuadro: es un destello corto)
 	luz_evento.light_energy = decaer(luz_evento.light_energy, 0.0, k_destello, delta)
 
-	# Nivel 3: color por interpolación y energía que persigue a la deseada
+	# Nivel 3: color por interpolación y energía que persigue a la deseada.
+	# La luz de los corazones cambia lento: con 10 Hz (0.1 s) se ve igual que
+	# por cuadro, y antes eran 2 lerps TODOS los frames. El dt ACUMULADO mantiene
+	# la misma curva exponencial (alpha_exponencial es exacto para cualquier dt).
 	if luz_variable != null:
-		var v := clampf(variable, 0.0, 1.0)
-		luz_variable.light_color = color_bajo.lerp(color_alto, v)
-		var deseada := 1.0 + 3.0 * v
-		luz_variable.light_energy = decaer(luz_variable.light_energy, deseada, k_variable, delta)
+		_t_variable += delta
+		if _t_variable >= 0.1:
+			var dt := _t_variable
+			_t_variable = 0.0
+			var v := clampf(variable, 0.0, 1.0)
+			luz_variable.light_color = color_bajo.lerp(color_alto, v)
+			var deseada := 1.0 + 3.0 * v
+			luz_variable.light_energy = decaer(luz_variable.light_energy, deseada, k_variable, dt)
 
 	if depurar:
 		print("destello ", snappedf(luz_evento.light_energy, 0.001),

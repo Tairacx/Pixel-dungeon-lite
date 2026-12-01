@@ -44,7 +44,7 @@ var _t := 0.0
 var _duracion := 0.42
 var _momento := 0.2
 var _ataque: Node          # el nodo Espada (leemos el paso del combo)
-var _paso := 0             # 0 = tajo, 1 = vuelta, 2 = remate
+var _paso := 0             # 0 = tajo, 1 = vuelta, 2 = giro horizontal
 
 
 func _ready() -> void:
@@ -102,7 +102,7 @@ func _transform_paso() -> Transform3D:
 		1:
 			return _transform_tajo_inverso()
 		2:
-			return _transform_remate()
+			return _transform_giro()
 		_:
 			return _transform_tajo()
 
@@ -144,8 +144,31 @@ func _transform_tajo_inverso() -> Transform3D:
 	return Transform3D(Basis(eje_x, eje_y, eje_z).scaled(Vector3.ONE * escala), origen_mano)
 
 
-# Paso 3 del combo: el remate. La espada se levanta por encima de la cabeza y cae
-# con todo el peso al frente (plano de la hoja vertical, mirando al héroe de frente).
+# Paso 3 del combo: el GIRO horizontal. La espada extendida al costado barre un
+# círculo completo alrededor del héroe (el cuerpo también gira; ver espada.gd).
+# La punta apunta hacia afuera y el plano de la hoja es horizontal: la estela
+# deja dibujado el círculo entero.
+func _transform_giro() -> Transform3D:
+	var pj3 := get_parent() as Node3D
+	var vuelta := barrido_duracion * 1.6      # el círculo completo tarda un poco más que un tajo
+	var u := clampf((_t - (_momento - vuelta * 0.5)) / vuelta, 0.0, 1.0)
+	u = u * u * (3.0 - 2.0 * u)              # arranca y frena suave
+	var angulo := lerpf(-PI, PI, u)          # -180° → +180°: una vuelta entera
+	var frente: Vector3 = -pj3.global_basis.z
+	frente.y = 0.0
+	frente = frente.normalized()
+	var dir := frente.rotated(Vector3.UP, angulo)
+	var escala := _mano.global_basis.x.length()   # el modelo está escalado (x2.6 el héroe)
+	# A la altura del pecho, a un brazo del cuerpo: la punta llega hasta ~alcance.
+	var origen: Vector3 = pj3.global_position + Vector3.UP * 1.1 + dir * (0.45 * escala)
+	var eje_y := dir
+	var eje_z := Vector3.UP
+	var eje_x := eje_y.cross(eje_z)
+	return Transform3D(Basis(eje_x, eje_y, eje_z).scaled(Vector3.ONE * escala), origen)
+
+
+# Paso 3 del combo (antiguo remate, por si se quiere volver a él): la espada se
+# levanta por encima de la cabeza y cae con todo el peso al frente.
 func _transform_remate() -> Transform3D:
 	var pj3 := get_parent() as Node3D
 	var caida := barrido_duracion * 1.4

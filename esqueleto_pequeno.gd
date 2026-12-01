@@ -103,6 +103,7 @@ func _parpadear() -> void:
 	var modelo := get_node_or_null("Modelo")
 	if modelo == null:
 		return
+	FlashDanio.aplicar(modelo)   # flash rojo de material, además del parpadeo
 	modelo.visible = false
 	await get_tree().create_timer(0.07).timeout
 	if is_instance_valid(modelo):

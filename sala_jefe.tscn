@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://8j4a0xt0tjg7"]
 
 [ext_resource type="Script" uid="uid://bg8m3vxifqnui" path="res://sala_jefe.gd" id="1_sala"]
-[ext_resource type="Texture2D" uid="uid://c8ephdpwsi6e3" path="res://muro_ladrillo.png" id="2_a50d7"]
 [ext_resource type="Material" uid="uid://dddsw3hdrnuv3" path="res://PISO.tres" id="2_be016"]
+[ext_resource type="Material" path="res://materiales_salas/piso_jefe.tres" id="6_pisojefe"]
+[ext_resource type="Material" path="res://materiales_salas/muro_jefe_ladrillo.tres" id="2_murohd"]
 [ext_resource type="PackedScene" path="res://perseguidor.tscn" id="2_jefe"]
 [ext_resource type="Material" uid="uid://cw8e1uad5qavb" path="res://PAREDES.tres" id="3_3unct"]
 [ext_resource type="PackedScene" uid="uid://dkagsaxuv285v" path="res://antorcha.tscn" id="3_antorcha"]
@@ -23,14 +24,6 @@ size = Vector3(0.5, 3.5, 6.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_3j2iu"]
 size = Vector3(16.712517, 3.484253, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_be016"]
-albedo_texture = ExtResource("2_a50d7")
-roughness = 0.9
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uxa2c"]
 size = Vector3(16.7705, 3.52594, 0.42199707)
@@ -145,7 +138,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Piso" unique_id=947876999]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07659912, 0, 0.050048828)
-material_override = ExtResource("2_be016")
+material_override = ExtResource("6_pisojefe")
 mesh = SubResource("BoxMesh_srkvk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Piso" unique_id=1497871144]
@@ -157,7 +150,7 @@ shape = SubResource("BoxShape3D_pu6ba")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1.75, -4.75)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/OesteA" unique_id=284570285]
-material_override = ExtResource("3_3unct")
+material_override = ExtResource("2_murohd")
 mesh = SubResource("BoxMesh_oeste_seg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/OesteA" unique_id=1031247021]
@@ -167,7 +160,7 @@ shape = SubResource("BoxShape3D_oeste_seg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.25, 1.75, 4.75)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/OesteB" unique_id=250013383]
-material_override = ExtResource("3_3unct")
+material_override = ExtResource("2_murohd")
 mesh = SubResource("BoxMesh_oeste_seg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/OesteB" unique_id=616819858]
@@ -179,7 +172,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/NorteA" unique_id=1119021325]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1187744, 0.74212646, -1.5642672)
 mesh = SubResource("BoxMesh_3j2iu")
-surface_material_override/0 = SubResource("StandardMaterial3D_be016")
+surface_material_override/0 = ExtResource("2_murohd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/NorteA" unique_id=1460963769]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0624695, 0.7420349, -1.5344009)
@@ -191,7 +184,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.488375, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/NorteA2" unique_id=331061438]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.2450771, 0.75577164, 6.481364)
 mesh = SubResource("BoxMesh_3j2iu")
-surface_material_override/0 = SubResource("StandardMaterial3D_be016")
+surface_material_override/0 = ExtResource("2_murohd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/NorteA2" unique_id=1797480780]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.196682, 0.7420349, 6.498277)
@@ -203,7 +196,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.488375, 1, 10.277277)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Paredes/Sur" unique_id=1592222337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.618466, 0.75577164, -2.0188332)
 mesh = SubResource("BoxMesh_3j2iu")
-surface_material_override/0 = ExtResource("3_3unct")
+surface_material_override/0 = ExtResource("2_murohd")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Paredes/Sur" unique_id=22308415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.572581, 0.7420349, -1.995306)
@@ -215,7 +208,7 @@ shape = SubResource("BoxShape3D_uxa2c")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.75, -5.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pilares/PilarNE" unique_id=1011648019]
-material_override = ExtResource("3_3unct")
+material_override = ExtResource("2_murohd")
 mesh = SubResource("BoxMesh_x5c3r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pilares/PilarNE" unique_id=226938843]
@@ -225,7 +218,7 @@ shape = SubResource("BoxShape3D_gcnhg")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.75, -5.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pilares/PilarNO" unique_id=1314302567]
-material_override = ExtResource("3_3unct")
+material_override = ExtResource("2_murohd")
 mesh = SubResource("BoxMesh_i4h4a")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pilares/PilarNO" unique_id=365862673]
@@ -235,7 +228,7 @@ shape = SubResource("BoxShape3D_s13g8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 1.75, 5.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pilares/PilarSE" unique_id=1454258844]
-material_override = ExtResource("3_3unct")
+material_override = ExtResource("2_murohd")
 mesh = SubResource("BoxMesh_nl18t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pilares/PilarSE" unique_id=1447402586]
@@ -245,7 +238,7 @@ shape = SubResource("BoxShape3D_jodm4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 1.75, 5.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pilares/PilarSO" unique_id=232847736]
-material_override = ExtResource("3_3unct")
+material_override = ExtResource("2_murohd")
 mesh = SubResource("BoxMesh_fguuj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Pilares/PilarSO" unique_id=1339319143]
@@ -259,14 +252,6 @@ semilla = 701
 
 [node name="AntorchaNO" parent="Antorchas" unique_id=206492238 instance=ExtResource("3_antorcha")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2470746, 1.5, -4.994836)
-semilla = 709
-
-[node name="AntorchaNO" parent="Antorchas/AntorchaNO" unique_id=285062390 instance=ExtResource("3_antorcha")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.22930384, 0.038744926, 9.994255)
-semilla = 709
-
-[node name="AntorchaNO" parent="Antorchas/AntorchaNO/AntorchaNO" unique_id=190167981 instance=ExtResource("3_antorcha")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.035259, 0.55933595, 0.004025936)
 semilla = 709
 
 [node name="JefePerseguidor" type="Node3D" parent="." unique_id=1295428767]

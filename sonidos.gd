@@ -13,8 +13,14 @@ const VOCES := 4
 
 var _flujos: Dictionary = {}
 var _voces: Array[AudioStreamPlayer] = []
+var _escena_vista: Node = null
 
 
+# El juego arranca en el menú (ahí no hay Personaje), así que la conexión con la
+# espada se hace cuando CAMBIA la escena (menú → nivel, o nivel reiniciado).
+# Antes esto era un _process que buscaba la Espada por el árbol cada cuadro.
+# OJO: SceneTree no tiene señal "current_scene_changed" en Godot 4.7, así que se
+# vigila con un Timer barato: una comparación de referencias cada 0.5 s.
 func _ready() -> void:
 	for ruta in [SLICE_FINAL, SLICE_INICIAL]:
 		var flujo = load(ruta)
@@ -27,17 +33,25 @@ func _ready() -> void:
 		p.name = "Slice_%02d" % i
 		add_child(p)
 		_voces.append(p)
+	var t := Timer.new()
+	t.wait_time = 0.5
+	t.timeout.connect(_vigilar_escena)
+	add_child(t)
+	t.start()
+	# El autoload arranca antes de que exista la escena principal: se revisa diferido.
+	call_deferred("_reconectar_espada")
 
 
-# El juego arranca en el menú (ahí no hay Personaje), así que la conexión con la
-# espada se reintenta hasta que aparece el héroe — y de nuevo si el nivel se reinicia.
-var _espada_conectada: Node = null
-
-
-func _process(_delta: float) -> void:
-	if _espada_conectada != null and is_instance_valid(_espada_conectada):
+func _vigilar_escena() -> void:
+	var arbol := get_tree()
+	if arbol == null or arbol.current_scene == _escena_vista:
 		return
-	_espada_conectada = null
+	_escena_vista = arbol.current_scene
+	_reconectar_espada()
+
+
+# Una búsqueda por cambio de escena (y una al arrancar), cero trabajo por cuadro.
+func _reconectar_espada() -> void:
 	var arbol := get_tree()
 	if arbol == null or arbol.current_scene == null:
 		return
@@ -48,7 +62,6 @@ func _process(_delta: float) -> void:
 	if espada != null and espada.has_signal("ataque_iniciado") \
 			and not espada.ataque_iniciado.is_connected(_on_ataque_iniciado):
 		espada.ataque_iniciado.connect(_on_ataque_iniciado)
-		_espada_conectada = espada
 
 
 func _on_ataque_iniciado(_duracion: float, _momento: float) -> void:

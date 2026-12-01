@@ -3,6 +3,7 @@ extends CanvasLayer
 # La interfaz se arma por código, así no depende de ajustes hechos a mano en el editor.
 
 const BarraHeroe = preload("res://barra_heroe.gd")
+const ARTE_DERROTA := preload("res://menu_muerte_arte.png")
 
 @export var salud: Node   # el nodo Salud del Personaje (si queda vacío se busca Personaje/Salud)
 
@@ -68,7 +69,7 @@ func _construir() -> void:
 	_destello.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_destello)
 
-	# Flecha guía: apunta a la próxima puerta cerrada o al jefe (sin texto).
+	# Flecha guía: señala la última puerta que se abrió (unos 50 s) y, al final, al jefe.
 	_flecha = FlechaGuia.new()
 	_flecha.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_flecha.offset_left = 0
@@ -122,38 +123,86 @@ func _construir() -> void:
 	_fin.visible = false
 	add_child(_fin)
 
+	# Ilustración de derrota: el héroe caído ante el Rey Esqueleto (fondo completo,
+	# recortado a pantalla con KEEP_ASPECT_COVERED para no deformarse).
+	var arte := TextureRect.new()
+	arte.texture = ARTE_DERROTA
+	arte.set_anchors_preset(Control.PRESET_FULL_RECT)
+	arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fin.add_child(arte)
+
 	var oscuro := ColorRect.new()
 	oscuro.set_anchors_preset(Control.PRESET_FULL_RECT)
-	oscuro.color = Color(0, 0, 0, 0.6)
+	oscuro.color = Color(0, 0, 0, 0.45)   # veladura sobre el arte para que el texto respire
 	oscuro.mouse_filter = Control.MOUSE_FILTER_STOP   # que el clic no llegue a la cámara
 	_fin.add_child(oscuro)
 
-	var centro := CenterContainer.new()
-	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
-	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_fin.add_child(centro)
-
+	# El "HAS MUERTO" va pintado dentro de la ilustración: acá solo van el aviso
+	# de la tecla y el botón, abajo al centro para no tapar el arte.
 	var caja := VBoxContainer.new()
-	caja.add_theme_constant_override("separation", 18)
-	centro.add_child(caja)
-
-	var titulo := Label.new()
-	titulo.text = "HAS MUERTO"
-	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_texto_legible(titulo, 64)
-	titulo.add_theme_color_override("font_color", Color(0.9, 0.25, 0.25))
-	caja.add_child(titulo)
+	caja.anchor_left = 0.5
+	caja.anchor_right = 0.5
+	caja.anchor_top = 1.0
+	caja.anchor_bottom = 1.0
+	caja.offset_left = -200
+	caja.offset_right = 200
+	caja.offset_top = -134
+	caja.offset_bottom = -34
+	caja.alignment = BoxContainer.ALIGNMENT_CENTER
+	caja.add_theme_constant_override("separation", 14)
+	caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fin.add_child(caja)
 
 	var sub := Label.new()
 	sub.text = "Presiona R para reiniciar"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_texto_legible(sub, 22)
+	sub.add_theme_color_override("font_color", Color(0.92, 0.88, 0.78))
 	caja.add_child(sub)
 
 	var boton := Button.new()
-	boton.text = "Reiniciar"
-	boton.custom_minimum_size = Vector2(220, 52)
+	boton.text = "REINICIAR"
+	boton.focus_mode = Control.FOCUS_NONE
+	boton.custom_minimum_size = Vector2(240, 56)
 	boton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+	# Estilo pixel-dungeon: fondo oscuro, borde dorado y sombra; al pasar el
+	# mouse el borde se enciende (el mismo lenguaje visual del menú principal).
+	var st_normal := StyleBoxFlat.new()
+	st_normal.bg_color = Color("#1B1626")
+	st_normal.border_color = Color("#C9A227")
+	st_normal.set_border_width_all(2)
+	st_normal.set_corner_radius_all(3)
+	st_normal.content_margin_left = 26
+	st_normal.content_margin_right = 26
+	st_normal.content_margin_top = 10
+	st_normal.content_margin_bottom = 10
+	st_normal.shadow_color = Color(0, 0, 0, 0.55)
+	st_normal.shadow_size = 8
+	st_normal.shadow_offset = Vector2(0, 3)
+	boton.add_theme_stylebox_override("normal", st_normal)
+
+	var st_hover := st_normal.duplicate() as StyleBoxFlat
+	st_hover.bg_color = Color("#2A2338")
+	st_hover.border_color = Color("#F2A33A")
+	st_hover.set_border_width_all(3)
+	boton.add_theme_stylebox_override("hover", st_hover)
+
+	var st_presion := st_normal.duplicate() as StyleBoxFlat
+	st_presion.bg_color = Color("#14101C")
+	st_presion.border_color = Color("#FFD97A")
+	st_presion.content_margin_top = 12
+	st_presion.content_margin_bottom = 8
+	boton.add_theme_stylebox_override("pressed", st_presion)
+
+	boton.add_theme_font_size_override("font_size", 24)
+	boton.add_theme_color_override("font_color", Color("#E8DCC0"))
+	boton.add_theme_color_override("font_hover_color", Color("#F2C14E"))
+	boton.add_theme_color_override("font_pressed_color", Color("#FFD97A"))
+	boton.add_theme_color_override("font_outline_color", Color("#14101C"))
+	boton.add_theme_constant_override("outline_size", 4)
 	boton.pressed.connect(_reiniciar)
 	caja.add_child(boton)
 
@@ -216,7 +265,7 @@ func _on_espada_mejorada(nivel: int, danio: int) -> void:
 	if nivel != _corazones.nivel_espada:
 		_corazones.nivel_espada = nivel
 		_corazones.pulsar()          # pulso breve: se ve que subió de nivel
-	_corazones.danio_espada = danio   # el número aparece solo si cambió
+	_corazones.danio_espada = danio   # el número grande se redibuja enseguida
 
 
 # ---------------------------------------------------------------------------
@@ -231,12 +280,15 @@ func _buscar_mundo() -> void:
 		_camara = raiz.get_node_or_null("PivoteCamara/SpringArm3D/Camera3D") as Camera3D
 
 
-# La próxima puerta cerrada manda; si ya no queda ninguna, se apunta al jefe.
+# SistemaPuertas decide el objetivo: la última puerta abierta durante unos 50 s,
+# luego el jefe; si devuelve null (todavía no se abrió ninguna, o ya pasó su turno)
+# no hay flecha. Sin sistema de puertas, señalamos al jefe si existe.
 func _objetivo_flecha() -> Node3D:
 	if _puertas != null and is_instance_valid(_puertas) and _puertas.has_method("objetivo_camara"):
 		var objetivo: Node3D = _puertas.objetivo_camara()
 		if objetivo != null and is_instance_valid(objetivo):
 			return objetivo
+		return null   # sin objetivo: flecha oculta
 	if is_instance_valid(_jefe):
 		return _jefe
 	return null
@@ -305,7 +357,10 @@ func _ocultar_ayuda() -> void:
 
 func _on_murio() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE   # la cámara lo tenía capturado
+	_fin.modulate.a = 0.0
 	_fin.visible = true
+	# La derrota llega con un fundido lento: la ilustración emerge de la oscuridad.
+	create_tween().tween_property(_fin, "modulate:a", 1.0, 0.9)
 
 
 func _unhandled_input(evento: InputEvent) -> void:
@@ -470,6 +525,7 @@ func _mostrar_victoria() -> void:
 # Dibuja un chevron en el borde de la pantalla apuntando al objetivo actual, o un
 # marcador suave encima cuando el objetivo ya está cerca del centro. Sin texto:
 # color crema para "andá para allá" y rojo (el del peligro) si la puerta está sellada.
+# Cuando no hay objetivo, el HUD la deja oculta (nada de flechas sueltas).
 class FlechaGuia extends Control:
 	const COLOR_GUIA := Color("#E8DCC0")
 	const COLOR_PELIGRO := Color("#D63A3A")

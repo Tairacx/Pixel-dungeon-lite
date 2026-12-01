@@ -102,11 +102,13 @@ func _pensar(delta: float) -> void:
 			_reaccion = randf_range(reaccion_min, reaccion_max)
 			_lado = 1.0 if randf() < 0.5 else -1.0
 			_t_lado = randf_range(cambio_lado_min, cambio_lado_max)
-			print("lo vio a ", snappedf(dist, 0.01), " m")
+			if OS.is_debug_build():
+				print("lo vio a ", snappedf(dist, 0.01), " m")
 	elif dist > radio_perder or _lejos_del_origen():
 		estado = Estado.PATRULLA
 		_reaccion = 0.0
-		print("lo perdió a ", snappedf(dist, 0.01), " m")
+		if OS.is_debug_build():
+			print("lo perdió a ", snappedf(dist, 0.01), " m")
 
 	if estado == Estado.PATRULLA:
 		_patrullar()
@@ -250,18 +252,47 @@ func retroceder(delta: float, fraccion: float = 0.6) -> void:
 
 # --- Separación entre esqueletos -----------------------------------------
 
+# Cache COMPARTIDO de los grupos: antes cada enemigo buscaba todos los
+# esqueletos y el jefe en cada cuadro de física (2 lookups por enemigo,
+# O(N²) con el lookup incluido). Ahora el primer enemigo del cuadro refresca
+# las listas UNA vez y el resto solo comparar y leer el array cacheado.
+static var _frame_grupos := -1
+static var _lista_esq: Array = []
+static var _lista_jefe: Array = []
+
+
 func _separacion() -> Vector3:
+	_refrescar_grupos()
 	var empuje := Vector3.ZERO
-	for grupo in ["esqueletos", "jefe"]:
-		for otro in get_tree().get_nodes_in_group(grupo):
-			if otro == self or not (otro is Node3D):
-				continue
-			var d: Vector3 = global_position - (otro as Node3D).global_position
-			d.y = 0.0
-			var l := d.length()
-			if l < separacion_radio and l > 0.001:
-				empuje += d / l * (1.0 - l / separacion_radio)
+	for otro in _lista_esq:
+		if otro != self and is_instance_valid(otro) and otro is Node3D:
+			empuje += _empuje_de(otro)
+	for otro in _lista_jefe:
+		if otro != self and is_instance_valid(otro) and otro is Node3D:
+			empuje += _empuje_de(otro)
 	return empuje
+
+
+# Solo el primer enemigo del cuadro de física paga los dos lookups.
+static func _refrescar_grupos() -> void:
+	var f := Engine.get_physics_frames()
+	if f == _frame_grupos:
+		return
+	_frame_grupos = f
+	var arbol := Engine.get_main_loop() as SceneTree
+	if arbol == null:
+		return
+	_lista_esq = arbol.get_nodes_in_group("esqueletos")
+	_lista_jefe = arbol.get_nodes_in_group("jefe")
+
+
+func _empuje_de(otro: Node3D) -> Vector3:
+	var d: Vector3 = global_position - otro.global_position
+	d.y = 0.0
+	var l := d.length()
+	if l < separacion_radio and l > 0.001:
+		return d / l * (1.0 - l / separacion_radio)
+	return Vector3.ZERO
 
 
 # --- Paredes --------------------------------------------------------------

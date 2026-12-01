@@ -3,8 +3,8 @@ extends Control
 # Todo dibujado por código (sin imágenes). La espada es, además, el INDICADOR DE ESPADA:
 #   - la hoja toma el color del nivel (la misma paleta que Arma.aplicar_mejora);
 #   - las muescas de la hoja se encienden una por nivel conseguido;
-#   - el daño aparece como un número pequeño 1,2 s cada vez que cambia y después se
-#     desvanece: se lee justo cuando importa y no deja texto fijo en pantalla.
+#   - el daño aparece SIEMPRE como un número grande junto a la hoja: se lee de un
+#     vistazo y se actualiza en cuanto cambia (mejora o cofre de ataque).
 
 const COLOR_MARCO := Color("#1B1626")
 const COLOR_MARCO_CLARO := Color("#3F3552")
@@ -25,15 +25,15 @@ const COLOR_MUESCA_APAGADA := Color("#3F3552")   # hueco visible sobre el canal 
 
 const ANCHO_BARRA := 200.0
 const ALTO_BARRA := 22.0
-const ALTO_ESPADA := 46.0     # la espada es grande y se ve bien
-const ANCHO_ESPADA := 14.0
+const ALTO_ESPADA := 92.0     # la espada es grande (×2) y se ve bien
+const ANCHO_ESPADA := 28.0
 
-const ANCHO_TOTAL := 252.0    # barra + espada + hueco para el número de daño
+const ANCHO_TOTAL := 272.0    # barra + espada grande + número de daño siempre visible
 
-# Número de daño que aparece junto a la espada solo cuando cambia.
-const TAM_FUENTE_DANIO := 14
-const SEGUNDOS_DANIO := 1.2   # cuánto queda visible antes de desvanecerse
-const DURACION_DESVANECIDO := 0.5
+# Número de daño SIEMPRE visible junto a la hoja (crema con contorno oscuro).
+const TAM_FUENTE_DANIO := 18
+const COLOR_DANIO := Color("#E8DCC0")
+const COLOR_DANIO_SOMBRA := Color("#14101C")
 
 
 var vida := 5.0:
@@ -59,27 +59,15 @@ var nivel_maximo := 4:
 
 var danio_espada := 1:
 	set(valor):
-		var cambio := valor != danio_espada and _ya_iniciado
 		danio_espada = valor
-		_ya_iniciado = true
 		queue_redraw()
-		if cambio:
-			_mostrar_danio()
 
-var _ya_iniciado := false
-var _tween_danio: Tween
 var _tween_pulso: Tween
 
 # 1.0 justo al subir de nivel y baja a 0: dibuja un halo dorado que se expande.
 var _pulso := 0.0:
 	set(valor):
 		_pulso = clampf(valor, 0.0, 1.0)
-		queue_redraw()
-
-# Alfa del número de daño; el tween la baja a 0 para que desaparezca.
-var _alfa_danio := 0.0:
-	set(valor):
-		_alfa_danio = clampf(valor, 0.0, 1.0)
 		queue_redraw()
 
 
@@ -98,17 +86,6 @@ func pulsar() -> void:
 	_pulso = 1.0
 	_tween_pulso = create_tween()
 	_tween_pulso.tween_property(self, "_pulso", 0.0, 0.45)
-
-
-func _mostrar_danio() -> void:
-	if not is_inside_tree():
-		return
-	if _tween_danio != null and _tween_danio.is_valid():
-		_tween_danio.kill()
-	_alfa_danio = 1.0
-	_tween_danio = create_tween()
-	_tween_danio.tween_interval(SEGUNDOS_DANIO)
-	_tween_danio.tween_property(self, "_alfa_danio", 0.0, DURACION_DESVANECIDO)
 
 
 func _draw() -> void:
@@ -140,7 +117,7 @@ func _color_nivel() -> Color:
 
 
 func _dibujar_espada() -> void:
-	# --- Espada pixel-art GRANDE, vertical al lado derecho de la barra ---
+	# --- Espada pixel-art MUY GRANDE (×2), vertical al lado derecho de la barra ---
 	var ex := ANCHO_BARRA + 8.0
 	var ey := 0.0
 
@@ -153,63 +130,64 @@ func _dibujar_espada() -> void:
 		brillo = hoja.lerp(Color.WHITE, 0.55)
 		sombra = hoja.lerp(Color.BLACK, 0.30)
 
-	# Punta (triángulo: 3 filas que se van ensanchando)
-	_px(ex + 5, ey + 0, 4, 4, brillo)                                      # punta fina
-	_px(ex + 4, ey + 4, 6, 4, hoja)                                        # punta media
-	_px(ex + 3, ey + 8, 8, 4, hoja)                                        # punta ancha
+	# Punta (triángulo: 3 filas que se van ensanchando, a doble tamaño)
+	_px(ex + 10, ey + 0, 8, 8, brillo)                                      # punta fina
+	_px(ex + 8, ey + 8, 12, 8, hoja)                                       # punta media
+	_px(ex + 6, ey + 16, 16, 8, hoja)                                      # punta ancha
 
-	# Hoja (bien visible, con brillo al centro y sombra en el borde)
-	_px(ex + 2, ey + 12, 10, 16, hoja)                                     # cuerpo
-	_px(ex + 4, ey + 12, 6, 16, brillo)                                    # brillo central
-	_px(ex + 2, ey + 12, 2, 16, sombra)                                    # sombra izq
-	_px(ex + 10, ey + 12, 2, 16, sombra)                                   # sombra der
+	# Hoja (20×32, con brillo al centro y sombra en los bordes)
+	_px(ex + 4, ey + 24, 20, 32, hoja)                                     # cuerpo
+	_px(ex + 8, ey + 24, 12, 32, brillo)                                   # brillo central
+	_px(ex + 4, ey + 24, 4, 32, sombra)                                    # sombra izq
+	_px(ex + 20, ey + 24, 4, 32, sombra)                                   # sombra der
 
 	# Canal oscuro en el centro de la hoja: hace que las muescas se lean sobre
 	# cualquier color (sin él, una muesca blanca se perdería en el brillo de la hoja).
-	_px(ex + 5, ey + 12, 4, 16, COLOR_MARCO)
+	_px(ex + 10, ey + 24, 8, 32, COLOR_MARCO)
 
-	# Muescas de nivel sobre la hoja: una por mejora conseguida.
+	# Muescas de nivel sobre la hoja: una por mejora conseguida (4×4, agrandadas).
 	# Encendidas en blanco; las que faltan quedan como huecos apagados.
 	for i in nivel_maximo:
 		var encendida := i < nivel_espada
-		_px(ex + 6, ey + 13 + i * 4, 2, 2,
+		_px(ex + 12, ey + 26 + i * 8, 4, 4,
 			Color.WHITE if encendida else COLOR_MUESCA_APAGADA)
 
 	# Cruceta dorada (más ancha que la hoja, con remaches)
-	_px(ex - 2, ey + 28, 18, 5, ORO)                                       # brazo horizontal
-	_px(ex - 2, ey + 28, 18, 2, ORO_BRILLO)                                # brillo
-	_px(ex + 4, ey + 29, 6, 3, ACERO_SOMBRA)                               # centro oscuro
+	_px(ex - 4, ey + 56, 36, 10, ORO)                                      # brazo horizontal
+	_px(ex - 4, ey + 56, 36, 4, ORO_BRILLO)                                # brillo
+	_px(ex + 8, ey + 58, 12, 6, ACERO_SOMBRA)                              # centro oscuro
 
 	# Empuñadura de cuero (visible, más angosta que la hoja)
-	_px(ex + 4, ey + 33, 6, 8, CUERO)
-	_px(ex + 4, ey + 33, 2, 8, Color("#8B5A2B"))                           # brillo cuero
+	_px(ex + 8, ey + 66, 12, 16, CUERO)
+	_px(ex + 8, ey + 66, 4, 16, Color("#8B5A2B"))                           # brillo cuero
 
 	# Pomo dorado (círculo pixelado)
-	_px(ex + 3, ey + 41, 8, 4, ORO)
-	_px(ex + 4, ey + 40, 6, 2, ORO_BRILLO)
+	_px(ex + 6, ey + 82, 16, 8, ORO)
+	_px(ex + 8, ey + 80, 12, 4, ORO_BRILLO)
 
 	# Halo del pulso al subir de nivel: un contorno claro que se abre y se apaga.
 	if _pulso > 0.0:
-		var g := 7.0 * (1.0 - _pulso)
+		var g := 14.0 * (1.0 - _pulso)
 		var halo := Color(1.0, 1.0, 1.0, _pulso * 0.85)
-		draw_rect(Rect2(ex + 2.0 - g, ey + 12.0 - g, 10.0 + 2.0 * g, 16.0 + 2.0 * g),
+		draw_rect(Rect2(ex + 4.0 - g, ey + 24.0 - g, 20.0 + 2.0 * g, 32.0 + 2.0 * g),
 			halo, false, 2.0)
 
 
 func _dibujar_danio() -> void:
-	if _alfa_danio <= 0.001:
-		return
+	# Daño SIEMPRE visible: número grande a la derecha de la hoja, crema con
+	# contorno oscuro para que se lea sobre cualquier fondo.
 	var fuente := ThemeDB.fallback_font
 	var texto := str(danio_espada)
-	var ancho := fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_FUENTE_DANIO).x
-	# Arriba a la derecha del filo: no pisa ni la hoja ni la cruceta.
-	var x := ANCHO_BARRA + 8.0 + 15.0
-	var y := 2.0
-	draw_rect(Rect2(x - 3.0, y, ancho + 6.0, 16.0), Color(0.05, 0.04, 0.07, 0.72 * _alfa_danio))
-	var color := _color_nivel() if nivel_espada > 0 else ACERO_BRILLO
-	color.a = _alfa_danio
-	draw_string(fuente, Vector2(x, y + 12.0), texto,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_FUENTE_DANIO, color)
+	var pos := Vector2(ANCHO_BARRA + 36.0, 46.0)
+	# Contorno oscuro: el mismo texto repetido alrededor (2 px, estilo pixel-art).
+	for dx in range(-2, 3):
+		for dy in range(-2, 3):
+			if dx == 0 and dy == 0:
+				continue
+			draw_string(fuente, pos + Vector2(dx, dy), texto,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_FUENTE_DANIO, COLOR_DANIO_SOMBRA)
+	draw_string(fuente, pos, texto,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, TAM_FUENTE_DANIO, COLOR_DANIO)
 
 
 func _px(x: float, y: float, w: float, h: float, color: Color) -> void:

@@ -43,6 +43,7 @@ func recibir_danio(cantidad := 1.0, desde := Vector3.ZERO) -> bool:
 	vida = maxf(vida - cantidad, 0.0)
 	_inv = invulnerable_tras_golpe
 	dano_recibido.emit(cantidad)
+	FlashDanio.aplicar(modelo)   # flash rojo del modelo, además del parpadeo y el destello del HUD
 	_avisar()
 	if vida <= 0.0:
 		_morir()

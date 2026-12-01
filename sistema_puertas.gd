@@ -1,28 +1,26 @@
 extends Node
 # Sistema de puertas: todas empiezan cerradas.
 # Cada puerta se abre SOLO cuando el héroe derrota a TODOS los esqueletos de la sala que tiene
-# asignada en "sala_requerida". Las salas se encadenan, así que las puertas se abren una tras otra
-# y la última en abrirse es la del jefe.
+# asignada en "sala_requerida" y resuelve su puzzle (si la sala implementa puzzle_completo()).
 #
-<<<<<<< HEAD
-# Salas con puzzle (sala_tematica.gd): además de los esqueletos, la sala tiene que tener
-# su puzzle resuelto. Una sala sin el método puzzle_completo() solo pide los esqueletos.
+# Presentación: el HUD gestiona la flecha guía (objetivo_camara / objetivo_sellado / parpadeo_flecha)
+# y los avisos cortos (mostrar_aviso). La flecha señala la ÚLTIMA puerta que se abrió durante
+# duracion_flecha_ms y, cuando ya no queda ninguna cerrada, apunta al jefe para siempre.
 
 @export var mensaje_jefe := "¡Se abrió la puerta del Rey Esqueleto!"
-=======
-# Presentación: acá ya no se dibuja nada ni se mandan mensajes largos. El HUD tiene una flecha
-# guía que apunta a la próxima puerta cerrada (objetivo_camara) y se tiñe de rojo mientras esa
-# puerta siga sellada (objetivo_sellado). La lógica de apertura no cambió.
->>>>>>> c1ba2cde05c01647374b9a07bcb8307c75137466
+@export var duracion_flecha_ms := 50000   # ms (50 s): cuánto señala la flecha a la puerta recién abierta
 
 var _puertas: Array = []
-var _sala_de := {}        # puerta -> sala que hay que despejar
-var _restantes := {}      # sala -> cuántos esqueletos vivos le quedan
+var _sala_de := {}          # puerta -> sala que hay que despejar
+var _restantes := {}        # sala -> cuántos esqueletos vivos le quedan
 var _ultimo_bloqueo := -10.0
+var _ultima_abierta: Node = null   # última puerta abierta: la señala la flecha
+var _t_apertura := 0               # marca de tiempo (ms) de esa apertura
+var _aviso_jefe_dado := false      # el aviso de la puerta del jefe se da una sola vez
 
 
 func _ready() -> void:
-	call_deferred("_iniciar")     # espera a que existan todas las puertas y enemigos
+	call_deferred("_iniciar") # espera a que existan todas las puertas y enemigos
 
 
 func _iniciar() -> void:
@@ -33,7 +31,7 @@ func _iniciar() -> void:
 	for p in _puertas:
 		var sala = p.get_node_or_null(p.sala_requerida)
 		if sala == null:
-			push_warning("SistemaPuertas: " + p.name + " no tiene 'Sala Requerida'; no se abrirá nunca.")
+			push_warning("SistemaPuertas: " + p.name + " no tiene 'sala_requerida'; no se abrirá nunca.")
 			continue
 		_sala_de[p] = sala
 		if not _restantes.has(sala):
@@ -42,33 +40,49 @@ func _iniciar() -> void:
 				if sala.is_ancestor_of(e):
 					vivos += 1
 			_restantes[sala] = vivos
-		p.bloqueada.connect(_on_bloqueada.bind(p))
+		if not p.bloqueada.is_connected(_on_bloqueada):
+			p.bloqueada.connect(_on_bloqueada.bind(p))
 		if sala.has_signal("puzzle_resuelto") and not sala.puzzle_resuelto.is_connected(_on_puzzle):
 			sala.puzzle_resuelto.connect(_on_puzzle)
 
 	for e in esqueletos:
-		e.murio.connect(_on_murio.bind(e))
+		if not e.murio.is_connected(_on_murio):
+			e.murio.connect(_on_murio.bind(e))
 
-	_revisar()                    # por si alguna sala empieza sin esqueletos
+	_revisar() # por si alguna sala empieza sin esqueletos ni puzzle pendiente
 	print("SistemaPuertas: ", _puertas.size(), " puertas, ", esqueletos.size(), " esqueletos")
 
 
-# Nodo al que debe apuntar la flecha del HUD: la próxima puerta cerrada, en orden
-# (aunque siga sellada, así el jugador sabe hacia dónde ir). Si ya no queda ninguna
-# cerrada, el jefe. Devuelve null si no hay ninguno de los dos.
-func objetivo_camara() -> Node3D:
+# Nodo al que debe apuntar la flecha del HUD:
+#   1) la última puerta que se abrió, durante duracion_flecha_ms;
+#   2) si ya no queda NINGUNA puerta cerrada, el jefe (para siempre);
+#   3) en cualquier otro caso, null (sin flecha).
+func objetivo_camara() -> Node:
+	if _ultima_abierta != null and is_instance_valid(_ultima_abierta) \
+			and Time.get_ticks_msec() - _t_apertura < duracion_flecha_ms:
+		return _ultima_abierta
+	if _quedan_cerradas() == 0:
+		return get_tree().get_first_node_in_group("jefe")
+	return null
+
+
+# Cuántas puertas siguen cerradas.
+func _quedan_cerradas() -> int:
+	var n := 0
 	for p in _puertas:
 		if is_instance_valid(p) and p.cerrada:
-			return p
-	return get_tree().get_first_node_in_group("jefe") as Node3D
+			n += 1
+	return n
 
 
-# true si la puerta objetivo todavía pide derrotar esqueletos: la flecha se pinta de rojo.
+# true si la puerta objetivo sigue bloqueada (por esqueletos vivos o por puzzle sin
+# resolver). Una puerta YA ABIERTA (o el jefe) no es peligro: la flecha va en crema.
 func objetivo_sellado() -> bool:
 	var p := objetivo_camara()
-	if p == null or not _sala_de.has(p):
+	if p == null or not _sala_de.has(p) or not p.cerrada:
 		return false
-	return _restantes[_sala_de[p]] > 0
+	var sala: Node = _sala_de[p]
+	return _restantes[sala] > 0 or not _puzzle_ok(sala)
 
 
 func _on_murio(esqueleto: Node) -> void:
@@ -80,7 +94,6 @@ func _on_murio(esqueleto: Node) -> void:
 
 func _on_puzzle() -> void:
 	_revisar()
-	_actualizar_contador()
 
 
 # ¿La sala no tiene puzzle, o ya está resuelto?
@@ -95,94 +108,52 @@ func _pista(sala: Node) -> String:
 	return str(pista) if pista != null and str(pista) != "" else "resuelve el puzzle de la sala"
 
 
-# Abre las puertas cuya sala ya no tiene esqueletos vivos (y cuyo puzzle, si lo hay, está resuelto).
+# Abre las puertas cuya sala ya no tiene esqueletos vivos y cuyo puzzle está resuelto.
+# Registra la última abierta (para la flecha) y avisa una sola vez cuando se abre
+# la puerta final, la del jefe.
 func _revisar() -> void:
 	for p in _puertas:
-		if p.cerrada and _sala_de.has(p) and _restantes[_sala_de[p]] <= 0 and _puzzle_ok(_sala_de[p]):
+		if not is_instance_valid(p) or not p.cerrada or not _sala_de.has(p):
+			continue
+		var sala: Node = _sala_de[p]
+		if _restantes[sala] <= 0 and _puzzle_ok(sala):
 			p.abrir()
+			_ultima_abierta = p
+			_t_apertura = Time.get_ticks_msec()
+			if not _aviso_jefe_dado and _quedan_cerradas() == 0:
+				_aviso_jefe_dado = true
+				var hud := get_tree().get_first_node_in_group("hud")
+				if hud != null and hud.has_method("mostrar_aviso"):
+					hud.mostrar_aviso(mensaje_jefe)
 
 
-# El héroe chocó con una puerta sellada. La flecha ya está roja; acá pedimos un
-# parpadeo extra y un aviso corto con cuántos esqueletos faltan (con el throttle
-# de 3 s para no repetirlo en cada empujón contra la puerta).
+# El héroe chocó con una puerta sellada. Avisamos con throttle de 3 s y pedimos parpadeo al HUD.
 func _on_bloqueada(p: Node) -> void:
 	var ahora := Time.get_ticks_msec() / 1000.0
 	if ahora - _ultimo_bloqueo < 3.0:
 		return
-<<<<<<< HEAD
-	_ultimo_aviso = ahora
-	var sala = _sala_de[p]
+	_ultimo_bloqueo = ahora
+
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud == null:
+		return
+
+	if hud.has_method("parpadeo_flecha"):
+		hud.parpadeo_flecha()
+
+	if not _sala_de.has(p) or not hud.has_method("mostrar_aviso"):
+		return
+
+	var sala: Node = _sala_de[p]
 	var faltan: int = _restantes[sala]
 	var puzzle_pendiente := not _puzzle_ok(sala)
+
 	if faltan <= 0:
-		_avisar("Puerta sellada: " + _pista(sala))
+		if puzzle_pendiente:
+			hud.mostrar_aviso("Puerta sellada: " + _pista(sala))
 		return
-	var texto: String = "Puerta sellada: derrota a " + str(faltan) + (" esqueleto" if faltan == 1 else " esqueletos") \
-		+ " de " + p.nombre_requisito
+
+	var texto: String = ("Falta 1 esqueleto en " if faltan == 1 else "Faltan %d esqueletos en " % faltan) + p.nombre_requisito
 	if puzzle_pendiente:
-		texto += " y resuelve su puzzle"
-	_avisar(texto)
-
-
-func _avisar(texto: String) -> void:
-=======
-	_ultimo_bloqueo = ahora
->>>>>>> c1ba2cde05c01647374b9a07bcb8307c75137466
-	var hud := get_tree().get_first_node_in_group("hud")
-	var faltan: int = _restantes[_sala_de[p]] if _sala_de.has(p) else 0
-	if hud != null and hud.has_method("mostrar_aviso"):
-<<<<<<< HEAD
-		hud.mostrar_aviso(texto)
-
-
-# Contador arriba al centro: puertas abiertas y esqueletos que faltan para la siguiente.
-func _crear_contador() -> void:
-	var capa := CanvasLayer.new()
-	capa.layer = 9
-	add_child(capa)
-	_etiqueta = Label.new()
-	_etiqueta.anchor_left = 0.5
-	_etiqueta.anchor_right = 0.5
-	_etiqueta.offset_left = -260
-	_etiqueta.offset_right = 260
-	_etiqueta.offset_top = 14
-	_etiqueta.offset_bottom = 70
-	_etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_etiqueta.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_etiqueta.add_theme_font_size_override("font_size", 20)
-	_etiqueta.add_theme_color_override("font_color", Color("#E8DCC0"))
-	_etiqueta.add_theme_color_override("font_outline_color", Color("#1B1626"))
-	_etiqueta.add_theme_constant_override("outline_size", 6)
-	capa.add_child(_etiqueta)
-
-
-func _actualizar_contador() -> void:
-	if _etiqueta == null:
-		return
-	var abiertas := 0
-	var siguiente = null
-	for p in _puertas:
-		if p.cerrada:
-			if siguiente == null:
-				siguiente = p
-		else:
-			abiertas += 1
-	var texto := "Puertas abiertas  " + str(abiertas) + " / " + str(_puertas.size())
-	if siguiente == null:
-		texto = "¡Todas las puertas abiertas! Ve por el Rey Esqueleto"
-		_etiqueta.add_theme_color_override("font_color", Color("#F2A33A"))
-	elif _sala_de.has(siguiente):
-		var sala = _sala_de[siguiente]
-		var n: int = _restantes[sala]
-		if n > 0:
-			texto += "\nQuedan " + str(n) + (" esqueleto" if n == 1 else " esqueletos") + " en " + siguiente.nombre_requisito
-			if not _puzzle_ok(sala):
-				texto += " · puzzle pendiente"
-		elif not _puzzle_ok(sala):
-			texto += "\nFalta el puzzle: " + _pista(sala)
-	_etiqueta.text = texto
-=======
-		hud.mostrar_aviso("Falta 1 esqueleto" if faltan == 1 else "Faltan %d esqueletos" % faltan)
-	if hud != null and hud.has_method("parpadeo_flecha"):
-		hud.parpadeo_flecha()
->>>>>>> c1ba2cde05c01647374b9a07bcb8307c75137466
+		texto += " y " + _pista(sala)
+	hud.mostrar_aviso(texto)

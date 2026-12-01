@@ -19,9 +19,31 @@ extends Node
 @export var intervalo_chequeo := 0.1                  # s: cada cuánto se recalcula
 
 const SHADER := preload("res://muro_dither.gdshader")
-const TEXTURA := preload("res://pared_piedra.png")
 
-var _mat: ShaderMaterial
+# Sufijos de textura de albedo que identifican a un muro: las pixeladas
+# originales y las nuevas versiones HD (piedra/ladrillo genéricos y temáticas).
+const SUFIJOS_MURO := [
+	"pared_piedra.png",
+	"muro_principal_pixel.png",
+	"muro_ladrillo.png",
+	"pared_piedra_hd.jpg",
+	"muro_ladrillo_hd.jpg",
+	"muro_jardin.jpg",
+	"muro_cripta.jpg",
+	"muro_runas.jpg",
+	"muro_hielo.jpg",
+	"muro_hielo.png",
+	"muro_hielo_pixel.png",
+	"muro_jardin_pixel.png",
+	"muro_cripta_pixel.png",
+	"muro_runas_pixel.png",
+	"muro_jefe_pixel.png",
+	"muro_lava.jpg",
+	"muro_lava.png",
+]
+
+var _mats_dither: Dictionary = {}    # ruta de textura -> ShaderMaterial (caché)
+var _mats_por_malla: Dictionary = {}  # MeshInstance3D -> ShaderMaterial de dither
 var _muros: Array = []        # [{ "malla": MeshInstance3D, "caja": AABB }]
 var _fades: Dictionary = {}   # MeshInstance3D -> fade actual
 var _tapan: Dictionary = {}   # MeshInstance3D -> true si ahora tapa algo
@@ -29,10 +51,6 @@ var _espera := 0.0
 
 
 func _ready() -> void:
-	_mat = ShaderMaterial.new()
-	_mat.shader = SHADER
-	_mat.set_shader_parameter("albedo_tex", TEXTURA)
-	_mat.set_shader_parameter("uv_scale", 0.33333)
 	var raiz := get_tree().current_scene
 	if raiz == null:
 		raiz = get_parent()
@@ -40,6 +58,11 @@ func _ready() -> void:
 		_recolectar(raiz)
 	for m in _muros:
 		var malla: MeshInstance3D = m["malla"]
+		var smat := _material_muro(malla) as StandardMaterial3D
+		if smat != null and smat.albedo_texture != null:
+			# Un ShaderMaterial de dither POR textura: al fundirse, el muro
+			# se ve a sí mismo (lava incluida) y no piedra genérica.
+			_mats_por_malla[malla] = _mat_dither_para(smat)
 		if malla.mesh != null:
 			m["caja"] = malla.global_transform * malla.mesh.get_aabb()
 
@@ -51,15 +74,44 @@ func _recolectar(nodo: Node) -> void:
 		_recolectar(h)
 
 
-func _es_muro(malla: MeshInstance3D) -> bool:
+# Material de superficie de un muro: el override del MeshInstance o, si no
+# tiene, el que trae la propia malla.
+func _material_muro(malla: MeshInstance3D) -> Material:
 	var mat = malla.get_surface_override_material(0)
 	if mat == null and malla.mesh != null and malla.mesh.get_surface_count() > 0:
 		mat = malla.mesh.surface_get_material(0)
+	return mat
+
+
+func _es_muro(malla: MeshInstance3D) -> bool:
+	var mat := _material_muro(malla)
 	if mat is StandardMaterial3D:
 		var tex: Texture2D = mat.albedo_texture
-		return tex != null and (str(tex.resource_path).ends_with("pared_piedra.png")
-			or str(tex.resource_path).ends_with("muro_ladrillo.png"))
+		if tex == null:
+			return false
+		var ruta := str(tex.resource_path)
+		for sufijo in SUFIJOS_MURO:
+			if ruta.ends_with(sufijo):
+				return true
 	return false
+
+
+# Crea (o reutiliza de la caché) el ShaderMaterial de dither para la textura de
+# un muro, con su albedo, su uv1_scale y su tint/roughness: el muro fundido se
+# ve igual que el opaco, sea piedra, jardín, hielo o lava.
+func _mat_dither_para(mat: StandardMaterial3D) -> ShaderMaterial:
+	var ruta := str(mat.albedo_texture.resource_path)
+	if _mats_dither.has(ruta):
+		return _mats_dither[ruta]
+	var m := ShaderMaterial.new()
+	m.shader = SHADER
+	m.set_shader_parameter("albedo_tex", mat.albedo_texture)
+	m.set_shader_parameter("uv_scale", mat.uv1_scale.x)
+	m.set_shader_parameter("tint", Vector3(
+		mat.albedo_color.r, mat.albedo_color.g, mat.albedo_color.b))
+	m.set_shader_parameter("roughness_val", mat.roughness)
+	_mats_dither[ruta] = m
+	return m
 
 
 func _process(delta: float) -> void:
@@ -122,7 +174,7 @@ func _marcar_tapan(desde: Vector3, punto: Vector3) -> void:
 func _animar(delta: float) -> void:
 	for malla in _tapan:
 		if not _fades.has(malla):
-			malla.material_override = _mat
+			malla.material_override = _mats_por_malla.get(malla)
 			malla.set_instance_shader_parameter("fade", 1.0)
 			if malla.material_overlay is ShaderMaterial:
 				malla.material_overlay.set_shader_parameter("fade", 1.0)

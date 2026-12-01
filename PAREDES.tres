@@ -1,10 +1,9 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://cw8e1uad5qavb"]
 
-[ext_resource type="Texture2D" path="res://pared_piedra.png" id="1_6tups"]
+[ext_resource type="Texture2D" uid="uid://cvo5ici1jogf8" path="res://texturas_salas/muro_principal_pixel.png" id="1_piedra"]
 
 [resource]
-albedo_texture = ExtResource("1_6tups")
-albedo_color = Color(0.88, 0.85, 1, 1)
+albedo_texture = ExtResource("1_piedra")
 roughness = 0.9
 uv1_scale = Vector3(0.33333, 0.33333, 0.33333)
 uv1_triplanar = true

@@ -9,7 +9,7 @@ shader_type spatial;
 
 instance uniform float fade : hint_range(0.0, 1.0) = 1.0;
 
-uniform sampler2D albedo_tex : source_color, filter_nearest, repeat_enable;
+uniform sampler2D albedo_tex : source_color, filter_linear, repeat_enable;
 uniform float uv_scale = 0.5;
 uniform vec3 tint : source_color = vec3(1.0);
 uniform float roughness_val = 0.9;
