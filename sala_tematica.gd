@@ -114,10 +114,10 @@ func _resolver(mensaje: String, donde := Vector3.ZERO) -> void:
 	_avisar(mensaje)
 
 
-func _avisar(texto: String) -> void:
+func _avisar(texto: String, segundos := 10.0) -> void:
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud != null and hud.has_method("mostrar_aviso"):
-		hud.mostrar_aviso(texto)
+		hud.mostrar_aviso(texto, segundos)
 
 
 func _crear_zona_entrada() -> void:

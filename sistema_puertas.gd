@@ -17,6 +17,8 @@ var _ultimo_bloqueo := -10.0
 var _ultima_abierta: Node = null   # última puerta abierta: la señala la flecha
 var _t_apertura := 0               # marca de tiempo (ms) de esa apertura
 var _aviso_jefe_dado := false      # el aviso de la puerta del jefe se da una sola vez
+var _flecha_apagada_para: Node = null   # puerta cuya sala destino ya se visitó
+var _jugador: Node3D = null
 
 
 func _ready() -> void:
@@ -51,6 +53,20 @@ func _iniciar() -> void:
 
 	_revisar() # por si alguna sala empieza sin esqueletos ni puzzle pendiente
 	print("SistemaPuertas: ", _puertas.size(), " puertas, ", esqueletos.size(), " esqueletos")
+	_mensaje_inicial()
+
+
+# Aviso de bienvenida (15 s en el HUD): cómo empezar y el primer objetivo real.
+func _mensaje_inicial() -> void:
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud == null or not hud.has_method("mostrar_aviso"):
+		return
+	var texto := "Explora la mazmorra y derrota esqueletos"
+	if not _puertas.is_empty() and _sala_de.has(_puertas[0]):
+		var n: int = _restantes[_sala_de[_puertas[0]]]
+		if n > 0:
+			texto = "Haz clic para atacar · derrota a los %d esqueletos" % n
+	hud.mostrar_aviso(texto, 15.0)
 
 
 # Nodo al que debe apuntar la flecha del HUD:
@@ -60,10 +76,55 @@ func _iniciar() -> void:
 func objetivo_camara() -> Node:
 	if _ultima_abierta != null and is_instance_valid(_ultima_abierta) \
 			and Time.get_ticks_msec() - _t_apertura < duracion_flecha_ms:
+		# Si el héroe ya entró a la sala a la que apunta, la flecha se apaga
+		# para esa puerta (no vuelve a salir aunque el jugador se aleje).
+		if _flecha_apagada_para == _ultima_abierta:
+			return null
+		if _jugador == null or not is_instance_valid(_jugador):
+			_jugador = get_tree().get_first_node_in_group("jugador") as Node3D
+		if _jugador != null and _en_sala_destino(_ultima_abierta):
+			_flecha_apagada_para = _ultima_abierta
+			return null
 		return _ultima_abierta
 	if _quedan_cerradas() == 0:
-		return get_tree().get_first_node_in_group("jefe")
+		var jefe := get_tree().get_first_node_in_group("jefe") as Node3D
+		# En la sala del jefe ya no hace falta flecha: la barra del jefe guía.
+		if jefe != null:
+			if _jugador == null or not is_instance_valid(_jugador):
+				_jugador = get_tree().get_first_node_in_group("jugador") as Node3D
+			if _jugador != null and _jugador.global_position.distance_to(jefe.global_position) < 9.0:
+				return null
+		return jefe
 	return null
+
+
+# La sala a la que lleva la puerta: la sala más cercana a ella que no es su
+# sala de origen (la puerta queda en el pasillo entre las dos).
+func _sala_destino(p: Node) -> Node3D:
+	var mazmorra := get_tree().current_scene.get_node_or_null("Mazmorra") if get_tree().current_scene else null
+	if mazmorra == null:
+		return null
+	var origen: Node = _sala_de.get(p)
+	var mejor: Node3D = null
+	var mejor_d := INF
+	for hijo in mazmorra.get_children():
+		if not (hijo is Node3D) or not str(hijo.name).begins_with("Sala"):
+			continue
+		if hijo == origen:
+			continue
+		var d: float = (hijo as Node3D).global_position.distance_to(p.global_position)
+		if d < mejor_d:
+			mejor_d = d
+			mejor = hijo
+	return mejor
+
+
+# ¿El héroe está dentro de la sala a la que lleva esa puerta?
+func _en_sala_destino(p: Node) -> bool:
+	var destino := _sala_destino(p)
+	if destino == null or _jugador == null:
+		return false
+	return _jugador.global_position.distance_to(destino.global_position) <= 6.5
 
 
 # Cuántas puertas siguen cerradas.
@@ -120,6 +181,7 @@ func _revisar() -> void:
 			p.abrir()
 			_ultima_abierta = p
 			_t_apertura = Time.get_ticks_msec()
+			_flecha_apagada_para = null   # puerta nueva: la flecha vuelve a guiar
 			if not _aviso_jefe_dado and _quedan_cerradas() == 0:
 				_aviso_jefe_dado = true
 				var hud := get_tree().get_first_node_in_group("hud")

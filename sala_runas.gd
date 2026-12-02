@@ -25,8 +25,8 @@ var _luz_altar: OmniLight3D
 # escenas_salas/decor_runas.tscn, instanciada como "Decorado". Aquí solo se busca por nombre:
 #   Decorado/Pilar0..Pilar3 (hijos: Baldosa, Runa, Luz)   Decorado/Altar   Decorado/Anillos
 func _construir() -> void:
-	pista_entrada = "Cámara de runas: usa el altar del centro (E) y repite la secuencia"
-	pista_puerta = "Repite la secuencia de runas del altar"
+	pista_entrada = "Usa el altar (E) y repite la secuencia"
+	pista_puerta = "Repite la secuencia del altar"
 	_tintar_antorchas(Color("#9A7CFF"), Color(0.7, 0.6, 1.0))
 
 	var rng := RandomNumberGenerator.new()

@@ -39,7 +39,7 @@ const SUFIJOS_MURO := [
 	"muro_runas_pixel.png",
 	"muro_jefe_pixel.png",
 	"muro_lava.jpg",
-	"muro_lava.png",
+	"muro_lava_pixel.png",
 ]
 
 var _mats_dither: Dictionary = {}    # ruta de textura -> ShaderMaterial (caché)

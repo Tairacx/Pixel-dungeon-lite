@@ -5,7 +5,6 @@ extends Node3D
 
 const RUTA_JUEGO := "res://Level_1.tscn"
 const RUTA_AJUSTES := "user://ajustes.cfg"
-const ARTE_MENU := preload("res://menu_principal_arte.png")
 const COLOR_CREMA := Color("#E8DCC0")
 const COLOR_ORO := Color("#F2C14E")
 const COLOR_OSCURO := Color("#0B0810")
@@ -23,20 +22,8 @@ func _ready() -> void:
 	var camara := get_node_or_null("CamaraMenu") as Camera3D
 	if camara != null:
 		camara.look_at(Vector3(0.0, 1.35, -1.0))
-	_apagar_vineta_3d()
 	_construir_ui()
 	_cargar_ajustes()
-
-
-# El key art a pantalla completa reemplaza a la viñeta 3D: se apagan sus nodos
-# (suelo, paredes, personajes, luces...) para no pagar su render cada frame.
-# El WorldEnvironment queda: mantiene el fondo oscuro detrás del arte.
-func _apagar_vineta_3d() -> void:
-	for hijo in get_children():
-		if hijo is WorldEnvironment:
-			continue
-		if hijo is Node3D:
-			hijo.visible = false
 
 
 # ---------------------------------------------------------------------------
@@ -52,23 +39,12 @@ func _construir_ui() -> void:
 	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	capa.add_child(raiz)
 
-	# Key art del juego a pantalla completa: el duelo contra el Rey Esqueleto con
-	# la esencia de las salas alrededor (la viñeta 3D quedó apagada).
-	var arte := TextureRect.new()
-	arte.texture = ARTE_MENU
-	arte.set_anchors_preset(Control.PRESET_FULL_RECT)
-	arte.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	arte.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	raiz.add_child(arte)
-
-	# Degradado oscuro arriba y abajo para que el texto se lea sobre el key art.
-	# Arriba queda SUAVE: el título del juego va pintado dentro de la ilustración.
+	# Degradado oscuro arriba y abajo para que el texto se lea sobre la escena 3D.
 	var degradado := Gradient.new()
 	degradado.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
 	degradado.colors = PackedColorArray([
-		Color(0.0, 0.0, 0.0, 0.45),
-		Color(0.0, 0.0, 0.0, 0.0),
+		Color(0.0, 0.0, 0.0, 0.72),
+		Color(0.0, 0.0, 0.0, 0.05),
 		Color(0.0, 0.0, 0.0, 0.88),
 	])
 	var textura := GradientTexture2D.new()
@@ -84,6 +60,43 @@ func _construir_ui() -> void:
 	fondo.stretch_mode = TextureRect.STRETCH_SCALE
 	fondo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	raiz.add_child(fondo)
+
+	# Título y cartel "LITE".
+	var titulo_caja := VBoxContainer.new()
+	titulo_caja.anchor_left = 0.5
+	titulo_caja.anchor_right = 0.5
+	titulo_caja.offset_left = -700
+	titulo_caja.offset_right = 700
+	titulo_caja.offset_top = 18
+	titulo_caja.offset_bottom = 250
+	titulo_caja.alignment = BoxContainer.ALIGNMENT_CENTER
+	titulo_caja.add_theme_constant_override("separation", 0)
+	titulo_caja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.add_child(titulo_caja)
+
+	var titulo := _texto("PIXEL DUNGEON", 96, Color("#D3CDBE"), 13)
+	titulo.add_theme_font_override("font", _fuente_impacto())
+	titulo_caja.add_child(titulo)
+
+	var centro := CenterContainer.new()
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	titulo_caja.add_child(centro)
+
+	var placa := PanelContainer.new()
+	var estilo_placa := StyleBoxFlat.new()
+	estilo_placa.bg_color = Color("#6B3E1F")
+	estilo_placa.border_color = Color("#C9A227")
+	estilo_placa.set_border_width_all(4)
+	estilo_placa.set_corner_radius_all(3)
+	estilo_placa.content_margin_left = 30
+	estilo_placa.content_margin_right = 30
+	estilo_placa.content_margin_top = 2
+	estilo_placa.content_margin_bottom = 2
+	placa.add_theme_stylebox_override("panel", estilo_placa)
+	var lite := _texto("LITE", 40, COLOR_ORO, 6)
+	lite.add_theme_font_override("font", _fuente_impacto())
+	placa.add_child(lite)
+	centro.add_child(placa)
 
 	# Botones principales, abajo al centro.
 	var fila := HBoxContainer.new()

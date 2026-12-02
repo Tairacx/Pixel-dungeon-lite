@@ -12,6 +12,8 @@ var _destello: ColorRect
 var _fin: Control
 var _aviso: Label
 var _tween_aviso: Tween
+var _estilo_aviso: StyleBoxFlat
+var _tween_pulso_aviso: Tween
 
 # --- Flecha guía (reemplaza los textos largos de puertas) ---
 var _flecha: Control
@@ -35,6 +37,10 @@ var _caja_jefe: Control
 var _jefe_muerto := false
 var _jefe_golpeado := false
 
+# --- Fuente pixel-art para todos los textos del HUD (OFL, libre de usar) ---
+const RUTA_FUENTE := "res://fuentes/VT323-Regular.ttf"
+var _fuente: Font = null
+
 # --- Pantalla de victoria (al matar al Rey Esqueleto) ---
 var _victoria: Control
 var _texto_tiempo: Label
@@ -45,6 +51,8 @@ func _ready() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS   # el HUD sigue activo cuando el juego se pausa al ganar
 	add_to_group("hud")   # los recolectables avisan aquí lo que se recogió
+	# Fuente pixel-art primero: _construir() la usa en todos los textos.
+	_fuente = load(RUTA_FUENTE)
 	_construir()
 	call_deferred("_buscar_jefe")
 	call_deferred("_buscar_mundo")
@@ -96,13 +104,28 @@ func _construir() -> void:
 	_aviso.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_aviso.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_aviso.modulate.a = 0.0
-	_texto_legible(_aviso, 22)
+	_texto_legible(_aviso, 26)
+	# Recuadro: fondo negro casi opaco con contorno dorado (estilo pixel, sin
+	# curvas). El contorno late mientras el mensaje está visible.
+	_estilo_aviso = StyleBoxFlat.new()
+	_estilo_aviso.bg_color = Color(0.02, 0.015, 0.04, 0.88)
+	_estilo_aviso.border_color = Color("#C9A227")
+	_estilo_aviso.set_border_width_all(3)
+	_estilo_aviso.set_corner_radius_all(0)
+	_estilo_aviso.content_margin_left = 20
+	_estilo_aviso.content_margin_right = 20
+	_estilo_aviso.content_margin_top = 7
+	_estilo_aviso.content_margin_bottom = 9
+	_estilo_aviso.shadow_color = Color(0, 0, 0, 0.55)
+	_estilo_aviso.shadow_size = 8
+	_estilo_aviso.shadow_offset = Vector2(0, 3)
+	_aviso.add_theme_stylebox_override("normal", _estilo_aviso)
 	add_child(_aviso)
 
 	# Ayuda de controles abajo a la izquierda (se desvanece sola a los ~10 s o al primer movimiento)
 	_ayuda = Label.new()
 	_ayuda.text = "WASD mover   ·   SHIFT correr   ·   Clic izquierdo: espada\nE abrir cofres   ·   Esc suelta el mouse"
-	_texto_legible(_ayuda, 16)
+	_texto_legible(_ayuda, 18)
 	_ayuda.anchor_top = 1.0
 	_ayuda.anchor_bottom = 1.0
 	_ayuda.offset_left = 16
@@ -158,51 +181,62 @@ func _construir() -> void:
 	var sub := Label.new()
 	sub.text = "Presiona R para reiniciar"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_texto_legible(sub, 22)
+	_texto_legible(sub, 26)
 	sub.add_theme_color_override("font_color", Color(0.92, 0.88, 0.78))
 	caja.add_child(sub)
 
 	var boton := Button.new()
 	boton.text = "REINICIAR"
 	boton.focus_mode = Control.FOCUS_NONE
-	boton.custom_minimum_size = Vector2(240, 56)
+	boton.custom_minimum_size = Vector2(264, 60)
 	boton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 
 	# Estilo pixel-dungeon: fondo oscuro, borde dorado y sombra; al pasar el
 	# mouse el borde se enciende (el mismo lenguaje visual del menú principal).
 	var st_normal := StyleBoxFlat.new()
-	st_normal.bg_color = Color("#1B1626")
+	st_normal.bg_color = Color("#14101C")
 	st_normal.border_color = Color("#C9A227")
 	st_normal.set_border_width_all(2)
-	st_normal.set_corner_radius_all(3)
-	st_normal.content_margin_left = 26
-	st_normal.content_margin_right = 26
-	st_normal.content_margin_top = 10
-	st_normal.content_margin_bottom = 10
-	st_normal.shadow_color = Color(0, 0, 0, 0.55)
-	st_normal.shadow_size = 8
-	st_normal.shadow_offset = Vector2(0, 3)
+	st_normal.set_corner_radius_all(0)          # esquinas rectas: lectura pixel-art
+	st_normal.content_margin_left = 30
+	st_normal.content_margin_right = 30
+	st_normal.content_margin_top = 9
+	st_normal.content_margin_bottom = 11
+	st_normal.shadow_color = Color(0, 0, 0, 0.6)
+	st_normal.shadow_size = 10
+	st_normal.shadow_offset = Vector2(0, 4)
 	boton.add_theme_stylebox_override("normal", st_normal)
 
 	var st_hover := st_normal.duplicate() as StyleBoxFlat
-	st_hover.bg_color = Color("#2A2338")
-	st_hover.border_color = Color("#F2A33A")
+	st_hover.bg_color = Color("#241C30")
+	st_hover.border_color = Color("#FFD97A")
 	st_hover.set_border_width_all(3)
 	boton.add_theme_stylebox_override("hover", st_hover)
 
 	var st_presion := st_normal.duplicate() as StyleBoxFlat
-	st_presion.bg_color = Color("#14101C")
-	st_presion.border_color = Color("#FFD97A")
-	st_presion.content_margin_top = 12
-	st_presion.content_margin_bottom = 8
+	st_presion.bg_color = Color("#0C0912")
+	st_presion.border_color = Color("#F2A33A")
+	st_presion.content_margin_top = 11
+	st_presion.content_margin_bottom = 9
 	boton.add_theme_stylebox_override("pressed", st_presion)
 
-	boton.add_theme_font_size_override("font_size", 24)
+	# Latido dorado del borde mientras descansa: la pantalla de derrota se
+	# siente viva y el botón invita a pulsarlo. (El hover lo tapa con su propio
+	# estilo, así que el latido y el mouse no se pelean.)
+	var latido := create_tween().set_loops()
+	latido.tween_property(st_normal, "border_color", Color("#F2A33A"), 1.3) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	latido.tween_property(st_normal, "border_color", Color("#8A6A1E"), 1.3) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	boton.add_theme_font_size_override("font_size", 30)
+	if _fuente != null:
+		boton.add_theme_font_override("font", _fuente)
 	boton.add_theme_color_override("font_color", Color("#E8DCC0"))
-	boton.add_theme_color_override("font_hover_color", Color("#F2C14E"))
-	boton.add_theme_color_override("font_pressed_color", Color("#FFD97A"))
+	boton.add_theme_color_override("font_hover_color", Color("#FFD97A"))
+	boton.add_theme_color_override("font_pressed_color", Color("#F2C14E"))
 	boton.add_theme_color_override("font_outline_color", Color("#14101C"))
-	boton.add_theme_constant_override("outline_size", 4)
+	boton.add_theme_constant_override("outline_size", 5)
 	boton.pressed.connect(_reiniciar)
 	caja.add_child(boton)
 
@@ -211,6 +245,8 @@ func _construir() -> void:
 
 func _texto_legible(etiqueta: Label, tamano: int) -> void:
 	etiqueta.add_theme_font_size_override("font_size", tamano)
+	if _fuente != null:
+		etiqueta.add_theme_font_override("font", _fuente)
 	etiqueta.add_theme_color_override("font_color", Color(1, 1, 1))
 	etiqueta.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	etiqueta.add_theme_constant_override("outline_size", 5)
@@ -224,6 +260,8 @@ func _on_cambio(vida: float, maxima: int) -> void:
 func _on_dano(_cantidad: int) -> void:
 	_destello.color = Color(0.85, 0.08, 0.08, 0.45)
 	create_tween().tween_property(_destello, "color:a", 0.0, 0.4)
+	if _corazones != null and _corazones.has_method("golpe"):
+		_corazones.golpe()
 
 
 func _on_curado(_cantidad: float) -> void:
@@ -233,7 +271,7 @@ func _on_curado(_cantidad: float) -> void:
 
 # Texto flotante arriba al centro. Lo llaman los recolectables, los cofres y el jefe.
 # Sigue existiendo: ahora solo se le pasan mensajes cortos.
-func mostrar_aviso(texto: String) -> void:
+func mostrar_aviso(texto: String, segundos := 1.1) -> void:
 	if _aviso == null:
 		return
 	_aviso.text = texto
@@ -241,8 +279,22 @@ func mostrar_aviso(texto: String) -> void:
 		_tween_aviso.kill()
 	_aviso.modulate.a = 1.0
 	_tween_aviso = create_tween()
-	_tween_aviso.tween_interval(1.1)
+	_tween_aviso.tween_interval(segundos)
 	_tween_aviso.tween_property(_aviso, "modulate:a", 0.0, 0.5)
+	_palpito_aviso()
+
+
+# Palpito del contorno dorado del recuadro mientras el mensaje está visible.
+func _palpito_aviso() -> void:
+	if _estilo_aviso == null:
+		return
+	if _tween_pulso_aviso != null and _tween_pulso_aviso.is_valid():
+		_tween_pulso_aviso.kill()
+	_tween_pulso_aviso = create_tween().set_loops()
+	_tween_pulso_aviso.tween_property(_estilo_aviso, "border_color", Color("#FFD97A"), 0.7) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_tween_pulso_aviso.tween_property(_estilo_aviso, "border_color", Color("#A87B1E"), 0.7) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 # ---------------------------------------------------------------------------
@@ -532,9 +584,11 @@ class FlechaGuia extends Control:
 	const COLOR_SOMBRA := Color("#1B1626")
 	const MARGEN := 56.0            # px: separación del borde de la pantalla
 	const RADIO_MARCADOR := 190.0   # px desde el centro: más cerca que esto = marcador
+	const RUTA_FLECHA := "res://hud_iconos/flecha_guia.png"
 
 	var peligro := false
 	var modo_borde := false
+	var _tex: Texture2D = null
 
 	var _pantalla := Vector2.ZERO
 	var _atras := false
@@ -550,6 +604,8 @@ class FlechaGuia extends Control:
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		visible = false
+		if ResourceLoader.exists(RUTA_FLECHA):
+			_tex = load(RUTA_FLECHA) as Texture2D
 		# Latido suave para que no compita con el resto del HUD.
 		var t := create_tween().set_loops()
 		t.tween_property(self, "modulate:a", 0.7, 0.7)
@@ -613,10 +669,28 @@ class FlechaGuia extends Control:
 		if _flash > 0.0:
 			color = color.lerp(Color.WHITE, _flash * 0.7)
 
+		# Con el arte del HUD cargado se dibuja la flecha dorada (rota hacia el
+		# objetivo); si falta el archivo, se usan el chevron y el marcador de antes.
+		if _tex != null:
+			_dibujar_flecha(_flash)
+			return
 		if modo_borde:
 			_dibujar_borde(color)
 		else:
 			_dibujar_marcador(color)
+
+
+	# Flecha de arte rotada hacia el objetivo: grande en el borde, chica sobre
+	# la puerta cuando ya está en pantalla. Roja si la puerta sigue sellada.
+	func _dibujar_flecha(flash: float) -> void:
+		var lado := 96.0 if modo_borde else 56.0
+		var tinte := Color(1.0, 0.42, 0.42) if peligro else Color.WHITE
+		if flash > 0.0:
+			tinte = tinte.lerp(Color.WHITE, flash * 0.75)
+		var rot := _dir.angle() + PI * 0.5
+		draw_set_transform(_punto, rot, Vector2.ONE)
+		draw_texture_rect(_tex, Rect2(Vector2(-lado * 0.5, -lado * 0.5), Vector2(lado, lado)), false, tinte)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 	# Marcador suave sobre el objetivo cuando ya está en el centro de la pantalla.

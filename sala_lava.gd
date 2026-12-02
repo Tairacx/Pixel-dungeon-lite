@@ -36,8 +36,8 @@ var _interaccion_palanca: Dictionary
 
 
 func _construir() -> void:
-	pista_entrada = "Cámara de magma: cruza por la roca, esquiva los géiseres y enfría la lava"
-	pista_puerta = "Tira de la palanca del fondo para enfriar la lava"
+	pista_entrada = "Cruza la roca, esquiva géiseres y enfría la lava"
+	pista_puerta = "Tira de la palanca para enfriar la lava"
 	_tintar_antorchas(Color("#FF5A1F"), Color(1.0, 0.45, 0.25))
 
 	# Todas las losas comparten una copia propia del material (para poder enfriarlo).

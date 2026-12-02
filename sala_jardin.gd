@@ -17,8 +17,8 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _construir() -> void:
-	pista_entrada = "Jardín abandonado: encuentra la Flor Dorada en el laberinto"
-	pista_puerta = "Toma la Flor Dorada del laberinto de setos"
+	pista_entrada = "Encuentra la Flor Dorada en el laberinto"
+	pista_puerta = "Toma la Flor Dorada del laberinto"
 	_rng.seed = 4242
 	_tintar_antorchas(Color("#B8E060"), Color(0.75, 1.0, 0.55))
 

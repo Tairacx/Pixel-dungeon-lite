@@ -28,7 +28,12 @@ const ALTO_BARRA := 22.0
 const ALTO_ESPADA := 92.0     # la espada es grande (×2) y se ve bien
 const ANCHO_ESPADA := 28.0
 
-const ANCHO_TOTAL := 272.0    # barra + espada grande + número de daño siempre visible
+const ANCHO_TOTAL := 230.0    # corazones + escudo-espada (sin número de daño)
+
+# Escudo-espada del HUD: tamaño MEDIO, proporcionado con los corazones (30 px).
+# Los corazones se centran verticalmente respecto a este alto.
+const ESPADA_HUD_X := 180.0
+const ESPADA_HUD_ALTO := 56.0
 
 # Número de daño SIEMPRE visible junto a la hoja (crema con contorno oscuro).
 const TAM_FUENTE_DANIO := 18
@@ -62,7 +67,47 @@ var danio_espada := 1:
 		danio_espada = valor
 		queue_redraw()
 
+const RUTA_ESPADAS := "res://hud_iconos/"
+
+var _espadas: Array = []      # [nv1..nv5] iconos de espada del HUD (si existen)
+var _vida_texs: Array = []    # [lleno, medio, vacio] corazones del HUD (si existen)
+
 var _tween_pulso: Tween
+
+# Corazones: patrón pixel 9x8 (forma ancha con brillo y contorno).
+const CORAZON := [
+	".XX...XX.",
+	"XXXX.XXXX",
+	"XXXXXXXXX",
+	"XXXXXXXXX",
+	"XXXXXXXXX",
+	".XXXXXXX.",
+	"..XXXXX..",
+	"...XXX...",
+]
+const PX_CORAZON := 3.0
+const SEP_CORAZON := 6.0
+
+# Paleta calcada del arte nuevo: rojo ladrillo, brillo melocotón, contorno
+# casi negro y corazón vacío gris-carbón.
+const COLOR_CORAZON := Color("#B23B2B")
+const COLOR_CORAZON_BRILLO := Color("#CE8A72")
+const COLOR_CORAZON_VACIO := Color("#2E2E2E")
+const COLOR_CORAZON_BORDE := Color("#141414")
+
+var _golpe := 0.0      # 1 justo al recibir daño: los corazones destellan blancos
+var _tween_golpe: Tween
+
+
+# Destello breve de los corazones al recibir daño (feedback del golpe).
+func golpe() -> void:
+	if not is_inside_tree():
+		return
+	if _tween_golpe != null and _tween_golpe.is_valid():
+		_tween_golpe.kill()
+	_golpe = 1.0
+	_tween_golpe = create_tween()
+	_tween_golpe.tween_property(self, "_golpe", 0.0, 0.35)
 
 # 1.0 justo al subir de nivel y baja a 0: dibuja un halo dorado que se expande.
 var _pulso := 0.0:
@@ -74,6 +119,18 @@ var _pulso := 0.0:
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(ANCHO_TOTAL, maxi(ALTO_BARRA + 8, ALTO_ESPADA))
+	_cargar_espadas()
+
+
+# Carga los iconos de espada por nivel si están importados; si no, se dibuja
+# la espada procedural de siempre (el HUD nunca se queda sin indicador).
+func _cargar_espadas() -> void:
+	for n in range(1, 6):
+		var ruta := RUTA_ESPADAS + "espada_nv%d.png" % n
+		_espadas.append(load(ruta) as Texture2D if ResourceLoader.exists(ruta) else null)
+	for nombre in ["vida_lleno", "vida_medio", "vida_vacio"]:
+		var ruta: String = RUTA_ESPADAS + str(nombre) + ".png"
+		_vida_texs.append(load(ruta) as Texture2D if ResourceLoader.exists(ruta) else null)
 
 
 # Pulso breve del indicador al subir de nivel de espada.
@@ -89,25 +146,70 @@ func pulsar() -> void:
 
 
 func _draw() -> void:
-	# --- Marco de la barra con bisel ---
-	draw_rect(Rect2(0, 6, ANCHO_BARRA, ALTO_BARRA + 4), COLOR_MARCO)
-	draw_rect(Rect2(1, 7, ANCHO_BARRA - 2, ALTO_BARRA + 2), COLOR_MARCO_CLARO)
-	draw_rect(Rect2(3, 9, ANCHO_BARRA - 6, ALTO_BARRA - 2), COLOR_FONDO)
-
-	# --- Relleno segmentado (un bloque por corazón) ---
-	var seg_ancho := (ANCHO_BARRA - 8) / float(maxi(maxima, 1))
-	for i in maxi(maxima, 1):
-		var lleno := clampf(vida - i, 0.0, 1.0)
-		var x := 4.0 + i * seg_ancho
-		var rect := Rect2(x, 10, seg_ancho - 1.0, ALTO_BARRA - 4)
-		if lleno > 0.0:
-			draw_rect(rect, COLOR_LLENO)
-			draw_rect(Rect2(rect.position, Vector2(rect.size.x, 3.0)), COLOR_LLENO_BRILLO)
-		else:
-			draw_rect(rect, COLOR_VACIO)
-
+	_dibujar_corazones()
 	_dibujar_espada()
-	_dibujar_danio()
+
+
+# Corazones: uno por punto de vida máximo; medio corazón si la vida llega a .5.
+# Si están las imágenes del HUD (hud_iconos/vida_*.png) se usan esas; si no,
+# se dibuja el corazón procedural de abajo.
+func _dibujar_corazones() -> void:
+	var tam := 30.0
+	for i in maxi(maxima, 1):
+		var x := i * (tam + 5.0)
+		var y := (ESPADA_HUD_ALTO - tam) * 0.5   # centrados a la mitad de la espada
+		var lleno := clampf(vida - i, 0.0, 1.0)
+		var t: Texture2D = null
+		if _vida_texs.size() == 3:
+			if lleno >= 1.0:
+				t = _vida_texs[0]
+			elif lleno >= 0.5:
+				t = _vida_texs[1]
+			else:
+				t = _vida_texs[2]
+		if t != null:
+			var mod := Color(1.0 + 0.8 * _golpe, 1.0 + 0.8 * _golpe, 1.0 + 0.8 * _golpe)
+			draw_texture_rect(t, _rect_icono(t, x, y, tam), false, mod)
+		else:
+			_corazon_px(x, y, lleno)
+
+
+# Rectángulo que respeta la proporción del icono (sin estirarlo a cuadrado).
+func _rect_icono(t: Texture2D, x: float, y: float, lado: float) -> Rect2:
+	if t == null or t.get_height() == 0:
+		return Rect2(x, y, lado, lado)
+	var a := float(t.get_width()) / float(t.get_height())
+	var w := lado
+	var h := lado
+	if a > 1.0:
+		h = lado / a
+	else:
+		w = lado * a
+	return Rect2(x + (lado - w) * 0.5, y + (lado - h) * 0.5, w, h)
+
+
+func _corazon_px(x: float, y: float, lleno: float) -> void:
+	# 1) Contorno: el mismo patrón en negro un píxel más grande por lado.
+	for f in CORAZON.size():
+		var fila: String = CORAZON[f]
+		for c in fila.length():
+			if fila[c] == "X":
+				_px(x + c * PX_CORAZON - 1, y + f * PX_CORAZON - 1,
+					PX_CORAZON + 2, PX_CORAZON + 2, COLOR_CORAZON_BORDE)
+	# 2) Relleno por estado: lleno, medio (mitad izquierda) o vacío.
+	for f in CORAZON.size():
+		var fila: String = CORAZON[f]
+		for c in fila.length():
+			if fila[c] != "X":
+				continue
+			var color := COLOR_CORAZON_VACIO
+			if lleno >= 1.0 or (lleno >= 0.5 and c <= 4):
+				color = COLOR_CORAZON
+				if _golpe > 0.0:
+					color = color.lerp(Color.WHITE, _golpe * 0.6)
+				elif (f == 1 or f == 2) and c >= 1 and c <= 3:
+					color = COLOR_CORAZON_BRILLO   # brillo superior izquierdo
+			_px(x + c * PX_CORAZON, y + f * PX_CORAZON, PX_CORAZON, PX_CORAZON, color)
 
 
 func _color_nivel() -> Color:
@@ -117,9 +219,24 @@ func _color_nivel() -> Color:
 
 
 func _dibujar_espada() -> void:
-	# --- Espada pixel-art MUY GRANDE (×2), vertical al lado derecho de la barra ---
+	# --- Espada: si hay icono del HUD por nivel, se usa; si no, la procedural ---
 	var ex := ANCHO_BARRA + 8.0
 	var ey := 0.0
+	var tex: Texture2D = null
+	if _espadas.size() >= 5 and _espadas[clampi(nivel_espada, 0, 4)] != null:
+		tex = _espadas[clampi(nivel_espada, 0, 4)]
+	if tex != null:
+		# escudo-espada de tamaño medio, respetando la proporción
+		var h_alto := ESPADA_HUD_ALTO
+		var h_ancho := h_alto * float(tex.get_width()) / float(tex.get_height())
+		var r := Rect2(ESPADA_HUD_X, 0, h_ancho, h_alto)
+		draw_texture_rect(tex, r, false)
+		if _pulso > 0.0:
+			var g := 14.0 * (1.0 - _pulso)
+			var halo := Color(1.0, 1.0, 1.0, _pulso * 0.85)
+			draw_rect(Rect2(r.position - Vector2(g, g), r.size + Vector2(2.0 * g, 2.0 * g)),
+				halo, false, 2.0)
+		return
 
 	# La hoja cambia de color con el nivel; en nivel 0 queda en acero.
 	var hoja := ACERO
@@ -178,7 +295,7 @@ func _dibujar_danio() -> void:
 	# contorno oscuro para que se lea sobre cualquier fondo.
 	var fuente := ThemeDB.fallback_font
 	var texto := str(danio_espada)
-	var pos := Vector2(ANCHO_BARRA + 36.0, 46.0)
+	var pos := Vector2(ANCHO_BARRA + 66.0, 46.0)
 	# Contorno oscuro: el mismo texto repetido alrededor (2 px, estilo pixel-art).
 	for dx in range(-2, 3):
 		for dy in range(-2, 3):
