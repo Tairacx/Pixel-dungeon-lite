@@ -94,17 +94,18 @@ func _construir() -> void:
 	_construir_barra_jefe()
 	# Aviso breve de lo que se recogió (ej.: "+1 corazón")
 	_aviso = Label.new()
-	_aviso.anchor_left = 0.5
-	_aviso.anchor_right = 0.5
-	_aviso.offset_left = -280
-	_aviso.offset_right = 280
+	_aviso.anchor_left = 1.0
+	_aviso.anchor_right = 1.0
+	_aviso.offset_left = -352
+	_aviso.offset_right = -24
 	_aviso.offset_top = 82
-	_aviso.offset_bottom = 126
-	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_aviso.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_aviso.offset_bottom = 300
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_aviso.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_aviso.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_aviso.modulate.a = 0.0
-	_texto_legible(_aviso, 26)
+	_texto_legible(_aviso, 20)
 	# Recuadro: fondo negro casi opaco con contorno dorado (estilo pixel, sin
 	# curvas). El contorno late mientras el mensaje está visible.
 	_estilo_aviso = StyleBoxFlat.new()
@@ -112,10 +113,10 @@ func _construir() -> void:
 	_estilo_aviso.border_color = Color("#C9A227")
 	_estilo_aviso.set_border_width_all(3)
 	_estilo_aviso.set_corner_radius_all(0)
-	_estilo_aviso.content_margin_left = 20
-	_estilo_aviso.content_margin_right = 20
-	_estilo_aviso.content_margin_top = 7
-	_estilo_aviso.content_margin_bottom = 9
+	_estilo_aviso.content_margin_left = 14
+	_estilo_aviso.content_margin_right = 14
+	_estilo_aviso.content_margin_top = 6
+	_estilo_aviso.content_margin_bottom = 8
 	_estilo_aviso.shadow_color = Color(0, 0, 0, 0.55)
 	_estilo_aviso.shadow_size = 8
 	_estilo_aviso.shadow_offset = Vector2(0, 3)
@@ -275,6 +276,7 @@ func mostrar_aviso(texto: String, segundos := 1.1) -> void:
 	if _aviso == null:
 		return
 	_aviso.text = texto
+	_ajustar_aviso(texto)
 	if _tween_aviso != null and _tween_aviso.is_valid():
 		_tween_aviso.kill()
 	_aviso.modulate.a = 1.0
@@ -282,6 +284,24 @@ func mostrar_aviso(texto: String, segundos := 1.1) -> void:
 	_tween_aviso.tween_interval(segundos)
 	_tween_aviso.tween_property(_aviso, "modulate:a", 0.0, 0.5)
 	_palpito_aviso()
+
+
+# Ajusta el recuadro al tamaño real del texto: ancho = la línea más larga (con
+# tope de 336 px) y alto = cantidad de líneas. Así se ve como una etiqueta
+# compacta en vez de una barra fija.
+func _ajustar_aviso(texto: String) -> void:
+	var fuente: Font = _fuente if _fuente != null else ThemeDB.fallback_font
+	var tam := 20
+	var ancho := 0.0
+	var lineas := texto.split("\n")
+	for linea in lineas:
+		ancho = maxf(ancho, fuente.get_string_size(str(linea), HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x)
+	ancho = clampf(ancho + 36.0, 120.0, 336.0)
+	var alto := clampf(lineas.size() * 26.0 + 26.0, 44.0, 300.0)
+	_aviso.offset_right = -24.0
+	_aviso.offset_left = -24.0 - ancho
+	_aviso.offset_top = 82.0
+	_aviso.offset_bottom = 82.0 + alto
 
 
 # Palpito del contorno dorado del recuadro mientras el mensaje está visible.

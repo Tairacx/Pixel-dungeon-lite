@@ -9,8 +9,8 @@ extends "res://esqueleto_pequeno.gd"
 # Después de golpear el suelo da un paso atrás.
 
 @export_group("Sismo")
-@export_range(0.0, 1.0, 0.05) var probabilidad_sismo := 0.45
-@export var cooldown_sismo := 8.0          # s entre intentos
+@export_range(0.0, 1.0, 0.05) var probabilidad_sismo := 0.6
+@export var cooldown_sismo := 4.5          # s entre intentos
 @export var radio_sismo := 2.3             # m del área del golpe
 @export var aviso_sismo := 0.5             # s de aviso antes de golpear
 @export var danio_sismo := 1.0             # corazones del golpe sísmico

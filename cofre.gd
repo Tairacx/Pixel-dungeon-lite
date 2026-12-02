@@ -5,7 +5,7 @@ extends StaticBody3D
 #
 # Recompensa (elegible en el Inspector):
 #   CORAZON   -> cura uno o dos corazones.
-#   ATAQUE    -> sube el daño de la espada en "ataque_bonus".
+#   ATAQUE    -> suelta un arma: el daño SOLO sube mejorando la espada.
 #   ARMA      -> suelta un arma para mejorar la espada.
 #   ALEATORIO -> elige al azar entre las tres anteriores, con estas probabilidades:
 #                probabilidad_arma, después probabilidad_ataque, el resto corazón.
@@ -92,7 +92,7 @@ func _abrir() -> void:
 			if not _abrir_corazon(pj):
 				return
 		Recompensa.ATAQUE:
-			_abrir_ataque(pj)
+			_abrir_arma(pj)   # antes daba daño extra: ahora suelta la espada
 		Recompensa.ARMA:
 			_abrir_arma(pj)
 	abierto = true
@@ -114,20 +114,11 @@ func _abrir_corazon(pj: Node3D) -> bool:
 	return true
 
 
-func _abrir_ataque(pj: Node3D) -> void:
-	var apuntar := pj.get_node_or_null("Apuntar")
-	if apuntar == null or not apuntar.has_method("subir_ataque"):
-		_avisar_hud("Sin espada")
-		return
-	apuntar.subir_ataque(ataque_bonus)
-	_avisar_hud("Daño +" + str(ataque_bonus))
-
-
 func _abrir_arma(pj: Node3D) -> void:
-	# Si la espada ya está al máximo, el arma no serviría: damos ataque extra.
+	# Si la espada ya está al máximo, el arma no serviría: cambia por vida.
 	var apuntar := pj.get_node_or_null("Apuntar")
 	if apuntar != null and apuntar.has_method("al_maximo") and apuntar.al_maximo():
-		_abrir_ataque(pj)
+		_abrir_corazon(pj)
 		return
 	var padre := get_parent()
 	if padre == null:

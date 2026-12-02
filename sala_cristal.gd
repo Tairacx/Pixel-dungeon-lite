@@ -23,7 +23,7 @@ var _luz_sala: OmniLight3D
 # escenas_salas/decor_cristal.tscn, instanciada como "Decorado". Los cristales se buscan por
 # nombre: Decorado/Cristal0 .. Cristal8 (fila a fila), cada uno con un hijo "Punta".
 func _construir() -> void:
-	pista_entrada = "Enciende los 9 cristales · cada toque cambia a los vecinos"
+	pista_entrada = "Enciende los 9 cristales\ncada toque cambia a los vecinos"
 	pista_puerta = "Enciende los 9 cristales"
 	_tintar_antorchas(Color("#7FDFFF"), Color(0.55, 0.85, 1.0))
 

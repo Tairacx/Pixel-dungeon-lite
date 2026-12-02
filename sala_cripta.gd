@@ -16,7 +16,7 @@ var _braseros: Array = []       # [{"nodo", "llama", "luz", "etiqueta", "resta"}
 # escenas_salas/decor_cripta.tscn, instanciada como "Decorado". Los braseros se buscan por
 # nombre: Decorado/Brasero0 .. Brasero3, cada uno con hijos "Llama" y "Luz".
 func _construir() -> void:
-	pista_entrada = "Enciende los 4 braseros a la vez · ojo con los pinchos"
+	pista_entrada = "Enciende los 4 braseros a la vez\nojo con los pinchos"
 	pista_puerta = "Enciende los 4 braseros a la vez"
 	_tintar_antorchas(Color("#7CFFB0"), Color(0.55, 1.0, 0.75))
 

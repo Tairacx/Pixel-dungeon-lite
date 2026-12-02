@@ -65,7 +65,7 @@ func _mensaje_inicial() -> void:
 	if not _puertas.is_empty() and _sala_de.has(_puertas[0]):
 		var n: int = _restantes[_sala_de[_puertas[0]]]
 		if n > 0:
-			texto = "Haz clic para atacar · derrota a los %d esqueletos" % n
+			texto = "Haz clic para atacar\nderrota a los %d esqueletos" % n
 	hud.mostrar_aviso(texto, 15.0)
 
 
