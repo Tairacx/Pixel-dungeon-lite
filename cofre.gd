@@ -4,36 +4,52 @@ extends StaticBody3D
 # No se rompe a espadazos: se abre una sola vez y queda abierto.
 #
 # Recompensa (elegible en el Inspector):
-#   CORAZON   -> cura un corazón.
-#   ATAQUE    -> sube el daño de la espada en "ataque_bonus".
-#   ALEATORIO -> elige al azar entre los dos (probabilidad_ataque).
-#
+#   CORAZON   -> cura uno o dos corazones.
+#   ATAQUE    -> suelta un arma: el daño SOLO sube mejorando la espada.
+#   ARMA      -> suelta un arma para mejorar la espada.
+#   ALEATORIO -> elige al azar entre las tres anteriores, con estas probabilidades:
+#                probabilidad_arma, después probabilidad_ataque, el resto corazón.
 # Mientras el héroe está cerca aparece un aviso ("E" + "Abrir") encima del cofre.
 
-enum Recompensa { CORAZON, ATAQUE, ALEATORIO }
+enum Recompensa { CORAZON, ATAQUE, ALEATORIO, ARMA }
 
 @export var recompensa := Recompensa.CORAZON
 @export var corazones := 1.0              # corazones que regala (1.0 = un corazón)
 @export var ataque_bonus := 2             # daño extra si la recompensa es ATAQUE
-@export var probabilidad_ataque := 0.12   # chance de ATAQUE si recompensa == ALEATORIO
+@export var probabilidad_ataque := 0.10   # chance de ATAQUE si recompensa == ALEATORIO
+@export var probabilidad_arma := 0.05     # chance de ARMA si recompensa == ALEATORIO
 @export var radio_interaccion := 1.6      # m: a esta distancia aparece el aviso y se puede abrir
 @export var color_cuerpo := Color("#6B3E1F")
 @export var color_tapa := Color("#7A4A24")
 @export var color_detalle := Color("#C9A227")
 @export var tamano := Vector3(0.85, 0.55, 0.65)
 
+# Modelo Kenney "Mini Dungeon" (CC0): cofre con tapa animada ("open").
+const MODELO_COFRE := preload("res://objetos/kenney/chest.glb")
+# Medidas reales del GLB; el ancho manda la escala (uniforme, sin deformar).
+const MEDIDAS_COFRE := Vector3(0.5, 0.45, 0.5)
+const ESCENA_ARMA := preload("res://recolectable_arma.tscn")
+
 var abierto := false
 var jugador_cerca := false
 
-var _tapa_pivote: Node3D
-var _aviso_e: Label3D
-var _aviso_texto: Label3D
+var _modelo: Node3D
+var _aviso: Label3D
 var _zona: Area3D
 
 
 func _ready() -> void:
+	add_to_group("detalles_camara")   # la cámara destapa la pared si el cofre queda tapado
 	if recompensa == Recompensa.ALEATORIO:
-		recompensa = Recompensa.ATAQUE if randf() < probabilidad_ataque else Recompensa.CORAZON
+		var r := randf()
+		if r < probabilidad_arma:
+			recompensa = Recompensa.ARMA
+		elif r < probabilidad_arma + probabilidad_ataque:
+			recompensa = Recompensa.ATAQUE
+		else:
+			recompensa = Recompensa.CORAZON
+	if recompensa == Recompensa.CORAZON and randf() < 0.25:
+		corazones = 2.0
 	var vista := get_node_or_null("VistaEditor")
 	if vista != null:
 		vista.visible = false
@@ -64,9 +80,7 @@ func _on_cuerpo_sale(cuerpo: Node3D) -> void:
 
 
 func _actualizar_aviso() -> void:
-	var mostrar := jugador_cerca and not abierto
-	_aviso_e.visible = mostrar
-	_aviso_texto.visible = mostrar
+	_aviso.visible = jugador_cerca and not abierto
 
 
 func _abrir() -> void:
@@ -77,8 +91,12 @@ func _abrir() -> void:
 		Recompensa.CORAZON:
 			if not _abrir_corazon(pj):
 				return
+			# Cura al instante: no hay objeto que recoger, así que suena al abrir.
+			Sonidos.reproducir_recogida(global_position + Vector3(0, 0.6, 0))
 		Recompensa.ATAQUE:
-			_abrir_ataque(pj)
+			_abrir_arma(pj)   # antes daba daño extra: ahora suelta la espada
+		Recompensa.ARMA:
+			_abrir_arma(pj)
 	abierto = true
 	_actualizar_aviso()
 	_zona.set_deferred("monitoring", false)
@@ -90,27 +108,49 @@ func _abrir_corazon(pj: Node3D) -> bool:
 	if salud == null:
 		return false
 	if salud.vida >= float(salud.maxima):
-		_avisar_hud("La vida ya está llena")
+		_avisar_hud("Vida completa")
 		return false
 	var sano: float = salud.curar(corazones)
 	if sano > 0.0:
-		_avisar_hud("+" + str(snappedf(sano, 0.5)) + " de vida")
+		_avisar_hud(_texto_vida(sano))
 	return true
 
 
-func _abrir_ataque(pj: Node3D) -> void:
+func _abrir_arma(pj: Node3D) -> void:
+	# Si la espada ya está al máximo, el arma no serviría: cambia por vida.
 	var apuntar := pj.get_node_or_null("Apuntar")
-	if apuntar == null or not apuntar.has_method("subir_ataque"):
-		_avisar_hud("No hay espada que mejorar")
+	if apuntar != null and apuntar.has_method("al_maximo") and apuntar.al_maximo():
+		if _abrir_corazon(pj):
+			# Cura al instante: suena igual que abrir un cofre de corazón.
+			Sonidos.reproducir_recogida(global_position + Vector3(0, 0.6, 0))
 		return
-	apuntar.subir_ataque(ataque_bonus)
-	_avisar_hud("+" + str(ataque_bonus) + " de ataque")
+	var padre := get_parent()
+	if padre == null:
+		return
+	var arma := ESCENA_ARMA.instantiate()
+	padre.add_child(arma)
+	if arma is Node3D:
+		arma.global_position = global_position + Vector3.UP * 0.8
+	_avisar_hud("Arma nueva")
+
+
+# Texto corto del premio de vida: "+1 corazón", "+½ corazón", "+2 corazones".
+func _texto_vida(cantidad: float) -> String:
+	if is_equal_approx(cantidad, 0.5):
+		return "+½ corazón"
+	var n := snappedf(cantidad, 0.5)
+	if is_equal_approx(n, 1.0):
+		return "+1 corazón"
+	return "+" + str(n) + " corazones"
 
 
 func _animar_apertura() -> void:
-	var t := create_tween()
-	t.tween_property(_tapa_pivote, "rotation:x", -1.9, 0.45)\
-		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	# La tapa la anima el propio GLB ("open"). Si el modelo no la trae, no pasa nada.
+	if _modelo == null:
+		return
+	var animador := _modelo.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if animador != null and animador.has_animation("open"):
+		animador.play("open")
 
 
 func _avisar_hud(texto: String) -> void:
@@ -120,7 +160,7 @@ func _avisar_hud(texto: String) -> void:
 
 
 # ---------------------------------------------------------------------------
-# Forma y dibujo (todo con mallas simples, como el resto del juego)
+# Forma y modelo
 # ---------------------------------------------------------------------------
 func _asegurar_forma() -> void:
 	var forma := get_node_or_null("Forma") as CollisionShape3D
@@ -136,27 +176,11 @@ func _asegurar_forma() -> void:
 
 
 func _construir_cuerpo() -> void:
-	var alto := tamano.y
-	# Cuerpo de madera
-	_caja(Vector3(tamano.x, alto, tamano.z), Vector3(0, alto * 0.5, 0), color_cuerpo)
-	# Fleje metálico en la base
-	_caja(Vector3(tamano.x * 1.02, 0.07, tamano.z * 1.02),
-		Vector3(0, alto * 0.12, 0), color_detalle)
-	# Cerradura al frente
-	_caja(Vector3(0.12, 0.16, 0.05),
-		Vector3(0, alto * 0.55, tamano.z * 0.5 + 0.02), color_detalle, Color("#4A2A08"))
-	# Tapa con pivote en el borde trasero (para que gire al abrirse)
-	_tapa_pivote = Node3D.new()
-	_tapa_pivote.name = "TapaPivote"
-	_tapa_pivote.position = Vector3(0, alto, -tamano.z * 0.5)
-	add_child(_tapa_pivote)
-	_caja_en(_tapa_pivote,
-		Vector3(tamano.x * 1.04, 0.14, tamano.z * 1.02),
-		Vector3(0, 0.07, tamano.z * 0.5), color_tapa)
-	# Cierre metálico de la tapa
-	_caja_en(_tapa_pivote,
-		Vector3(0.14, 0.10, 0.06),
-		Vector3(0, -0.02, tamano.z * 0.5 + 0.01), color_detalle)
+	# Escala uniforme por el ancho: el cofre no se deforma y queda apoyado en el piso.
+	_modelo = MODELO_COFRE.instantiate() as Node3D
+	_modelo.name = "Modelo"
+	_modelo.scale = Vector3.ONE * (tamano.x / MEDIDAS_COFRE.x)
+	add_child(_modelo)
 
 
 func _asegurar_zona() -> void:
@@ -182,8 +206,9 @@ func _asegurar_zona() -> void:
 
 
 func _crear_avisos() -> void:
-	_aviso_e = _label("E", 64, Color(1.0, 0.85, 0.3), Vector3(0, tamano.y + 0.55, 0))
-	_aviso_texto = _label("Abrir", 32, Color(1.0, 0.96, 0.85), Vector3(0, tamano.y + 0.18, 0))
+	# Un solo renglón en el mundo: "[E] Abrir". Nada de dos etiquetas ni frases largas.
+	var alto := maxf(tamano.y, MEDIDAS_COFRE.y * (tamano.x / MEDIDAS_COFRE.x))
+	_aviso = _label("[E] Abrir", 40, Color(1.0, 0.9, 0.5), Vector3(0, alto + 0.42, 0))
 
 
 func _label(texto: String, tam_fuente: int, color: Color, pos: Vector3) -> Label3D:
@@ -200,38 +225,3 @@ func _label(texto: String, tam_fuente: int, color: Color, pos: Vector3) -> Label
 	etiqueta.visible = false
 	add_child(etiqueta)
 	return etiqueta
-
-
-func _material(color: Color, emision := Color.BLACK) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.roughness = 0.85
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	if emision != Color.BLACK:
-		mat.emission_enabled = true
-		mat.emission = emision
-		mat.emission_energy_multiplier = 1.0
-	return mat
-
-
-func _caja(tam: Vector3, pos: Vector3, color: Color, emision := Color.BLACK) -> MeshInstance3D:
-	var caja := BoxMesh.new()
-	caja.size = tam
-	var nodo := MeshInstance3D.new()
-	nodo.mesh = caja
-	nodo.position = pos
-	nodo.material_override = _material(color, emision)
-	add_child(nodo)
-	return nodo
-
-
-func _caja_en(padre: Node, tam: Vector3, pos: Vector3, color: Color,
-		emision := Color.BLACK) -> MeshInstance3D:
-	var caja := BoxMesh.new()
-	caja.size = tam
-	var nodo := MeshInstance3D.new()
-	nodo.mesh = caja
-	nodo.position = pos
-	nodo.material_override = _material(color, emision)
-	padre.add_child(nodo)
-	return nodo

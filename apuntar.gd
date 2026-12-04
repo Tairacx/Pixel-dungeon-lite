@@ -2,6 +2,9 @@ extends Node
 # El daño de la espada: lanza un rayo corto hacia adelante, pero SOLO cuando la espada
 # baja (Espada.golpe, en el momento justo de la animación). Un clic = un golpe.
 
+# Avisa al HUD que la espada cambió (nivel y daño) para que actualice su indicador.
+signal mejorada(nivel: int, danio: int)
+
 @export var alcance = 1.6
 @export_enum("Personaje", "Centro de la cámara", "Mouse") var desde = 0
 @export var danio = 1
@@ -41,6 +44,7 @@ func mejorar(cantidad := 1) -> bool:
 		arma.aplicar_mejora(mejoras)
 	print("Arma mejorada al nivel ", mejoras, " · daño ", danio, " · alcance ",
 		snappedf(alcance, 0.01), " m")
+	mejorada.emit(mejoras, danio)
 	return true
 
 
@@ -53,20 +57,27 @@ func al_maximo() -> bool:
 func subir_ataque(cantidad: int) -> int:
 	danio += cantidad
 	print("Ataque +", cantidad, " · daño ", danio)
+	mejorada.emit(mejoras, danio)
 	return danio
 
 
 func _on_golpe():
+	var paso := 0
+	var nodo_espada = pj.get_node_or_null("Espada")
+	if nodo_espada != null and "paso_actual" in nodo_espada:
+		paso = int(nodo_espada.paso_actual)
 	if desde == 0:
-		_barrido_lateral()
+		_barrido_lateral(paso)
 		return
 	var impacto = lanzar_rayo()
 	if impacto.is_empty():
-		print("no le dio a nada en ", alcance, " m")
+		if OS.is_debug_build():
+			print("no le dio a nada en ", alcance, " m")
 		return
 
 	var d = snappedf(origen.distance_to(impacto.position), 0.01)
-	print("le dio a ", impacto.collider.name, " a ", d, " m")
+	if OS.is_debug_build():
+		print("le dio a ", impacto.collider.name, " a ", d, " m")
 
 	if impacto.collider.has_method("recibir_golpe"):
 		impacto.collider.recibir_golpe(danio)
@@ -74,15 +85,18 @@ func _on_golpe():
 
 # Golpe en arco: todo lo que esté a menos de "alcance" y dentro del arco frente al
 # héroe recibe el golpe (una vez por cuerpo). Un muro entre el héroe y el objetivo lo protege.
-func _barrido_lateral():
+func _barrido_lateral(paso := 0):
 	origen = pj.global_position + Vector3(0, 0.8, 0)
 	var adelante: Vector3 = -pj.global_basis.z
 	adelante.y = 0.0
 	adelante = adelante.normalized()
-	var mitad_arco := deg_to_rad(arco_grados) * 0.5
+	# Paso 3 del combo (paso == 2): giro horizontal. La espada da la vuelta
+	# completa, así que NO se filtra por arco y alcanza un poco más lejos.
+	var giro_completo := paso == 2
+	var mitad_arco := TAU if giro_completo else deg_to_rad(arco_grados) * 0.5
 
 	var esfera := SphereShape3D.new()
-	esfera.radius = alcance
+	esfera.radius = alcance * 1.15 if giro_completo else alcance
 	var zona := PhysicsShapeQueryParameters3D.new()
 	zona.shape = esfera
 	zona.transform = Transform3D(Basis(), origen)
@@ -112,10 +126,11 @@ func _barrido_lateral():
 			continue
 
 		golpeados[cuerpo.get_instance_id()] = true
-		print("le dio a ", cuerpo.name, " a ", snappedf(origen.distance_to(punto), 0.01), " m")
+		if OS.is_debug_build():
+			print("le dio a ", cuerpo.name, " a ", snappedf(origen.distance_to(punto), 0.01), " m")
 		cuerpo.recibir_golpe(danio)
 
-	if golpeados.is_empty():
+	if golpeados.is_empty() and OS.is_debug_build():
 		print("no le dio a nada en ", alcance, " m (arco ", arco_grados, "°)")
 
 

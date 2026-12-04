@@ -1,0 +1,937 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materiales_salas/lava.tres" id="ext_1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.1137, 0.0784, 0.0941, 1)
+roughness = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(1.5, 0.06, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.5, 0.1, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.06, 0.1, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.0902, 0.0706, 0.1098, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(1, 0.3529, 0.1216, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 0.3529, 0.1216, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7"]
+top_radius = 0.28
+bottom_radius = 0.42
+height = 2.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8"]
+top_radius = 0.43
+bottom_radius = 0.43
+height = 0.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_11"]
+top_radius = 0.28
+bottom_radius = 0.42
+height = 1.5
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16"]
+albedo_color = Color(0.2, 0.149, 0.1686, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_17"]
+top_radius = 0
+bottom_radius = 0.4
+height = 1.3
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_18"]
+top_radius = 0
+bottom_radius = 0.25
+height = 0.8
+radial_segments = 5
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(0.05, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(0.05, 0.8, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(0.05, 1, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37"]
+albedo_color = Color(0.2275, 0.1804, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(1, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_39"]
+albedo_color = Color(0.5412, 0.5412, 0.5804, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_40"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.9
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41"]
+albedo_color = Color(1, 0.2902, 0.102, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 0.2902, 0.102, 1)
+emission_energy_multiplier = 2
+
+[sub_resource type="SphereMesh" id="SphereMesh_42"]
+radius = 0.13
+height = 0.26
+radial_segments = 10
+rings = 5
+
+[node name="Decorado" type="Node3D"]
+
+[node name="Lava" type="Node3D" parent="."]
+
+[node name="Losa_1_1" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, -3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_1_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_1_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_1_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_1_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_1_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_2_1" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_2_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_2_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_2_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_2_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_2_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_5_1" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_5_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_5_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_5_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_5_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_5_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_6_1" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_6_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_6_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_6_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_6_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_6_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_1_2" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, -2.25)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_1_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_1_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_1_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_1_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_1_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_2_2" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, -2.25)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_2_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_2_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_2_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_2_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_2_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_5_2" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -2.25)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_5_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_5_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_5_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_5_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_5_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_6_2" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, -2.25)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_6_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_6_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_6_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_6_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_6_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_4_3" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_4_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_4_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_4_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_4_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_4_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_5_3" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, -0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_5_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_5_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_5_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_5_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_5_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_0_4" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0, 0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_0_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_0_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_0_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_0_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_0_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_1_4" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0, 0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_1_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_1_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_1_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_1_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_1_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_2_4" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_2_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_2_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_2_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_2_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_2_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_4_4" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_4_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_4_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_4_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_4_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_4_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_5_4" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_5_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_5_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_5_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_5_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_5_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_7_4" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0, 0.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_7_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_7_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_7_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_7_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_7_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_0_5" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0, 2.25)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_0_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_0_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_0_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_0_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_0_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_7_5" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0, 2.25)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_7_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_7_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_7_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_7_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_7_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_0_6" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0, 3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_0_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_0_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_0_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_0_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_0_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_2_6" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_2_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_2_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_2_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_2_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_2_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_3_6" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_3_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_3_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_3_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_3_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_3_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_4_6" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_4_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_4_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_4_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_4_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_4_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_5_6" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0, 3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_5_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_5_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_5_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_5_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_5_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Losa_7_6" type="Node3D" parent="Lava"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.25, 0, 3.75)
+
+[node name="Magma" type="MeshInstance3D" parent="Lava/Losa_7_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_2")
+material_override = ExtResource("ext_1")
+
+[node name="BordeN" type="MeshInstance3D" parent="Lava/Losa_7_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeS" type="MeshInstance3D" parent="Lava/Losa_7_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.75)
+mesh = SubResource("BoxMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeO" type="MeshInstance3D" parent="Lava/Losa_7_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="BordeE" type="MeshInstance3D" parent="Lava/Losa_7_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.03, 0)
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Roca" type="Node3D" parent="."]
+
+[node name="ColumnaObsidiana" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0.7, -3.75)
+mesh = SubResource("CylinderMesh_7")
+material_override = SubResource("StandardMaterial3D_5")
+
+[node name="AnilloMagma" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0.45, -3.75)
+mesh = SubResource("CylinderMesh_8")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="ColumnaObsidiana_9" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.7, -2.25)
+mesh = SubResource("CylinderMesh_7")
+material_override = SubResource("StandardMaterial3D_5")
+
+[node name="AnilloMagma_10" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.45, -2.25)
+mesh = SubResource("CylinderMesh_8")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="ColumnaObsidiana_12" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.7, 0.75)
+mesh = SubResource("CylinderMesh_11")
+material_override = SubResource("StandardMaterial3D_5")
+
+[node name="AnilloMagma_13" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0.45, 0.75)
+mesh = SubResource("CylinderMesh_8")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="ColumnaObsidiana_14" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.7, 3.75)
+mesh = SubResource("CylinderMesh_7")
+material_override = SubResource("StandardMaterial3D_5")
+
+[node name="AnilloMagma_15" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.45, 3.75)
+mesh = SubResource("CylinderMesh_8")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="Estalagmita" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0.65, -2.9)
+mesh = SubResource("CylinderMesh_17")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_19" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 0.4, -2.7)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_20" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.65, -5.4)
+mesh = SubResource("CylinderMesh_17")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_21" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0.4, -5.2)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_22" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0.65, 1)
+mesh = SubResource("CylinderMesh_17")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_23" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.35, 0.4, 1.2)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_24" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.65, 2)
+mesh = SubResource("CylinderMesh_17")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_25" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0.4, 2.2)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_26" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.65, 5.6)
+mesh = SubResource("CylinderMesh_17")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_27" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.25, 0.4, 5.8)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_28" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0.65, 5.5)
+mesh = SubResource("CylinderMesh_17")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_29" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 0.4, 5.7)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Grieta" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, 5.96)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="Grieta_32" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 5.96)
+mesh = SubResource("BoxMesh_31")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="Grieta_34" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 5.96)
+mesh = SubResource("BoxMesh_33")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="Grieta_35" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 5.96)
+mesh = SubResource("BoxMesh_30")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="Grieta_36" type="MeshInstance3D" parent="Roca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 5.96)
+mesh = SubResource("BoxMesh_31")
+material_override = SubResource("StandardMaterial3D_6")
+
+[node name="Palanca" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.55)
+
+[node name="Base" type="MeshInstance3D" parent="Palanca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_38")
+material_override = SubResource("StandardMaterial3D_37")
+
+[node name="Mango" type="Node3D" parent="Palanca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Barra" type="MeshInstance3D" parent="Palanca/Mango"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("CylinderMesh_40")
+material_override = SubResource("StandardMaterial3D_39")
+
+[node name="Bola" type="MeshInstance3D" parent="Palanca/Mango"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("SphereMesh_42")
+material_override = SubResource("StandardMaterial3D_41")
+
+[node name="Luz" type="OmniLight3D" parent="Palanca"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.2)
+light_color = Color(1, 0.4784, 0.2275, 1)
+light_energy = 1.2
+omni_range = 3
+omni_attenuation = 2.0

@@ -1,15 +1,14 @@
-[gd_scene format=3 uid="uid://dbhk15r5si604"]
+[gd_scene format=3 uid="uid://6tj16b2igek3"]
 
-[ext_resource type="Texture2D" uid="uid://dk6qt0426pkck" path="res://WhatsApp Image 2026-11-13 at 8.22.21 PM.jpeg" id="1_6eo5x"]
+[ext_resource type="Texture2D" path="res://cielo_noche_pixel.png" id="1_6eo5x"]
 [ext_resource type="Material" uid="uid://dddsw3hdrnuv3" path="res://PISO.tres" id="1_ar1si"]
-[ext_resource type="Texture2D" uid="uid://c8ephdpwsi6e3" path="res://muro_ladrillo.png" id="2_4s4xf"]
+[ext_resource type="Texture2D" uid="uid://cvo5ici1jogf8" path="res://texturas_salas/muro_principal_pixel.png" id="2_muro_ppal"]
 [ext_resource type="PackedScene" uid="uid://dkagsaxuv285v" path="res://antorcha.tscn" id="3_p7bnq"]
 [ext_resource type="Script" uid="uid://cg0mq7yg42bhc" path="res://disparador.gd" id="4_ar1si"]
 [ext_resource type="Script" uid="uid://cr76bsctimqjl" path="res://sistema_eventos.gd" id="5_6fba8"]
-[ext_resource type="Script" uid="uid://vare7cgkhumr" path="res://camara_zona_b.gd" id="6_yaehp"]
+[ext_resource type="Script" uid="uid://b6kxw6n1g3f" path="res://camara_fija.gd" id="6_yaehp"]
 [ext_resource type="Script" uid="uid://kxrglvc17otl" path="res://personaje.gd" id="7_d1osm"]
 [ext_resource type="PackedScene" uid="uid://cqwyh4esobrfl" path="res://personaje/character-knight.glb" id="8_ie7uf"]
-[ext_resource type="Script" uid="uid://cil33ksiydo1g" path="res://caja_falsa.gd" id="9_3fa85"]
 [ext_resource type="Script" uid="uid://d01vfi5scvug" path="res://espada.gd" id="9_gwx4l"]
 [ext_resource type="Script" uid="uid://ceayvg2ffnxao" path="res://apuntar.gd" id="10_fkbji"]
 [ext_resource type="PackedScene" uid="uid://8j4a0xt0tjg7" path="res://sala_jefe.tscn" id="11_jefe"]
@@ -19,11 +18,33 @@
 [ext_resource type="PackedScene" path="res://esqueleto_pequeno.tscn" id="15_esq"]
 [ext_resource type="PackedScene" uid="uid://daiidpetxikjp" path="res://caja_recursos.tscn" id="16_caja"]
 [ext_resource type="PackedScene" path="res://barril.tscn" id="17_barril"]
-[ext_resource type="PackedScene" path="res://recolectable_corazon.tscn" id="18_corazon"]
-[ext_resource type="PackedScene" path="res://recolectable_arma.tscn" id="19_arma"]
 [ext_resource type="PackedScene" path="res://cofre.tscn" id="20_cofre"]
-[ext_resource type="Script" path="res://puerta.gd" id="21_puerta"]
-[ext_resource type="Script" path="res://sistema_puertas.gd" id="22_sispuertas"]
+[ext_resource type="Script" uid="uid://bfna86855gxwp" path="res://paredes_transparentes.gd" id="21_paredes"]
+[ext_resource type="Script" uid="uid://cfh4vogy5jw5h" path="res://puerta.gd" id="21_puerta"]
+[ext_resource type="Script" uid="uid://bf8vkugcv2tic" path="res://sistema_puertas.gd" id="22_sispuertas"]
+[ext_resource type="PackedScene" path="res://esqueleto_picaro.tscn" id="23_picaro"]
+[ext_resource type="PackedScene" path="res://esqueleto_mago.tscn" id="24_mago"]
+[ext_resource type="PackedScene" path="res://esqueleto_guerrero.tscn" id="25_guerrero"]
+[ext_resource type="Script" uid="uid://dn1w0qyd2xl4f" path="res://sala_jardin.gd" id="31_jardin"]
+[ext_resource type="Script" uid="uid://b3ch4nxivcbi2" path="res://sala_lava.gd" id="32_lava"]
+[ext_resource type="Script" uid="uid://ma4vcdouvfwl" path="res://sala_runas.gd" id="33_runas"]
+[ext_resource type="Script" uid="uid://fem35ug5pswn" path="res://sala_cristal.gd" id="34_cristal"]
+[ext_resource type="Script" uid="uid://drka3k8kxr884" path="res://sala_cripta.gd" id="35_cripta"]
+[ext_resource type="PackedScene" path="res://escenas_salas/decor_cripta.tscn" id="41_cripta"]
+[ext_resource type="PackedScene" path="res://escenas_salas/decor_cristal.tscn" id="41_cristal"]
+[ext_resource type="PackedScene" path="res://escenas_salas/decor_jardin.tscn" id="41_jardin"]
+[ext_resource type="PackedScene" path="res://escenas_salas/decor_lava.tscn" id="41_lava"]
+[ext_resource type="PackedScene" path="res://escenas_salas/decor_runas.tscn" id="41_runas"]
+[ext_resource type="Material" path="res://materiales_salas/piso_cripta.tres" id="42_cripta"]
+[ext_resource type="Material" path="res://materiales_salas/piso_hielo.tres" id="42_cristal"]
+[ext_resource type="Material" path="res://materiales_salas/piso_jardin.tres" id="42_jardin"]
+[ext_resource type="Material" path="res://materiales_salas/piso_lava.tres" id="42_lava"]
+[ext_resource type="Material" path="res://materiales_salas/piso_runas.tres" id="42_runas"]
+[ext_resource type="Material" path="res://materiales_salas/muro_cripta.tres" id="43_cripta"]
+[ext_resource type="Material" path="res://materiales_salas/muro_hielo.tres" id="43_cristal"]
+[ext_resource type="Material" path="res://materiales_salas/muro_jardin.tres" id="43_jardin"]
+[ext_resource type="Material" path="res://materiales_salas/muro_lava.tres" id="43_lava"]
+[ext_resource type="Material" path="res://materiales_salas/muro_runas.tres" id="43_runas"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ie7uf"]
 panorama = ExtResource("1_6eo5x")
@@ -33,11 +54,11 @@ sky_material = SubResource("PanoramaSkyMaterial_ie7uf")
 
 [sub_resource type="Environment" id="Entorno"]
 background_mode = 2
-background_color = Color(0.106, 0.086, 0.149, 1)
+background_color = Color(0.023, 0.016, 0.039, 1)
 sky = SubResource("Sky_d1osm")
-ambient_light_source = 1
-ambient_light_color = Color(0.62, 0.6, 0.64, 1)
-ambient_light_energy = 1.5
+ambient_light_source = 2
+ambient_light_color = Color(0.07450981, 0.1254902, 0.30980393, 1)
+ambient_light_energy = 0.65
 tonemap_mode = 2
 
 [sub_resource type="BoxMesh" id="PisoMalla"]
@@ -49,10 +70,10 @@ size = Vector3(12, 0.2, 12)
 [sub_resource type="BoxMesh" id="ParedNSSegMalla"]
 size = Vector3(5, 3.4506836, 0.5)
 
-[sub_resource type="StandardMaterial3D" id="MuroMat"]
-albedo_texture = ExtResource("2_4s4xf")
+[sub_resource type="StandardMaterial3D" id="MuroMatOriginal"]
+albedo_texture = ExtResource("2_muro_ppal")
 roughness = 0.9
-uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_scale = Vector3(0.33333, 0.33333, 0.33333)
 uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 0
@@ -87,6 +108,14 @@ size = Vector3(3, 0.2, 8.2)
 [sub_resource type="BoxMesh" id="PasilloParedNSMalla"]
 size = Vector3(0.5, 3.4375, 7)
 
+[sub_resource type="StandardMaterial3D" id="MuroMat"]
+albedo_texture = ExtResource("2_muro_ppal")
+roughness = 0.9
+uv1_scale = Vector3(0.33333, 0.33333, 0.33333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
 [sub_resource type="BoxShape3D" id="PasilloParedNSForma"]
 size = Vector3(0.5, 2, 7)
 
@@ -114,6 +143,10 @@ height = 1.75
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1752168140]
 environment = SubResource("Entorno")
 
+[node name="LuzAmbiente" type="DirectionalLight3D" parent="." unique_id=1140474839]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 6, 0)
+light_energy = 0.22
+
 [node name="Mazmorra" type="Node3D" parent="." unique_id=2004628181]
 
 [node name="SalaCentral" type="Node3D" parent="Mazmorra" unique_id=990884641]
@@ -136,7 +169,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/NorteA" unique_id=696087736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72263026, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/NorteA" unique_id=1089144365]
 shape = SubResource("ParedNSSegForma")
@@ -147,7 +180,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/NorteB" unique_id=1399847499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7253418, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/NorteB" unique_id=1856837192]
 shape = SubResource("ParedNSSegForma")
@@ -158,7 +191,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/SurA" unique_id=1908632805]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7137872, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/SurA" unique_id=489499921]
 shape = SubResource("ParedNSSegForma")
@@ -169,7 +202,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/SurB" unique_id=1300703502]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017112255, 0.72070765, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/SurB" unique_id=1344626946]
 shape = SubResource("ParedNSSegForma")
@@ -180,7 +213,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/EsteA" unique_id=913263729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69279337, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/EsteA" unique_id=1692281530]
 shape = SubResource("ParedEOSegForma")
@@ -191,7 +224,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/EsteB" unique_id=1186416139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70532894, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/EsteB" unique_id=1819043942]
 shape = SubResource("ParedEOSegForma")
@@ -202,7 +235,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/OesteA" unique_id=1677676916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7008767, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/OesteA" unique_id=1659515103]
 shape = SubResource("ParedEOSegForma")
@@ -213,7 +246,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaCentral/Paredes/OesteB" unique_id=1622815966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68313956, 0.020233393)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = SubResource("MuroMatOriginal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaCentral/Paredes/OesteB" unique_id=1670161149]
 shape = SubResource("ParedEOSegForma")
@@ -235,46 +268,35 @@ semilla = 31
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, 6)
 semilla = 53
 
-[node name="CorazonInicial" parent="Mazmorra/SalaCentral" unique_id=231841738 instance=ExtResource("18_corazon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.000041, 0.55, -4.8617544)
-
-[node name="ArmaInicial" parent="Mazmorra/SalaCentral" unique_id=878116361 instance=ExtResource("19_arma")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.023543, 0.55, -4.859721)
-
 [node name="Cajas" type="Node3D" parent="Mazmorra/SalaCentral" unique_id=1861007808]
 
-[node name="CajaRecursosCentral" parent="Mazmorra/SalaCentral/Cajas" unique_id=942782389 instance=ExtResource("16_caja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3957505, 0, 4.490182)
-
 [node name="BarrilCentral" parent="Mazmorra/SalaCentral/Cajas" unique_id=1338225754 instance=ExtResource("17_barril")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.259426, 0, 4.0082197)
-armas_al_romper = 1
-
-[node name="Caja falsa" parent="Mazmorra/SalaCentral/Cajas" unique_id=1009967771 instance=ExtResource("16_caja")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4444275, 0, 2.945076)
-script = ExtResource("9_3fa85")
-color_cuerpo = Color(0.54509807, 0.3529412, 0.16862746, 1)
-color_detalle = Color(0.7882353, 0.63529414, 0.15294118, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.06496, -0.014823437, 4.8570585)
 
 [node name="Cofres" type="Node3D" parent="Mazmorra/SalaCentral" unique_id=96121164]
 
 [node name="CofreCentral" parent="Mazmorra/SalaCentral/Cofres" unique_id=1878239023 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, -5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5, 0, -5)
 recompensa = 2
 
-[node name="CofreEste" parent="Mazmorra/SalaCentral/Cofres" unique_id=54855515 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, 5)
-recompensa = 2
+[node name="EsqueletoCentral1" parent="Mazmorra/SalaCentral" unique_id=1654359149 instance=ExtResource("15_esq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -2.5)
+
+[node name="EsqueletoCentral2" parent="Mazmorra/SalaCentral" unique_id=683403843 instance=ExtResource("15_esq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -2.5)
 
 [node name="SalaNorte" type="Node3D" parent="Mazmorra" unique_id=1362507603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+script = ExtResource("31_jardin")
+
+[node name="Decorado" parent="Mazmorra/SalaNorte" unique_id=1531718709 instance=ExtResource("41_jardin")]
 
 [node name="Piso" type="StaticBody3D" parent="Mazmorra/SalaNorte" unique_id=561129435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaNorte/Piso" unique_id=887610539]
 mesh = SubResource("PisoMalla")
-surface_material_override/0 = ExtResource("1_ar1si")
+surface_material_override/0 = ExtResource("42_jardin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaNorte/Piso" unique_id=1376381644]
 shape = SubResource("PisoForma")
@@ -287,7 +309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaNorte/Paredes/Norte" unique_id=1252588698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7064898, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_jardin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaNorte/Paredes/Norte" unique_id=731475277]
 shape = SubResource("ParedNSForma")
@@ -298,7 +320,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaNorte/Paredes/SurA" unique_id=957244293]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7298639, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_jardin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaNorte/Paredes/SurA" unique_id=525254513]
 shape = SubResource("ParedNSSegForma")
@@ -309,7 +331,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaNorte/Paredes/SurB" unique_id=1328993654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7184739, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_jardin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaNorte/Paredes/SurB" unique_id=183352760]
 shape = SubResource("ParedNSSegForma")
@@ -320,7 +342,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaNorte/Paredes/Este" unique_id=155951641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7342458, 0)
 mesh = SubResource("ParedEOMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_jardin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaNorte/Paredes/Este" unique_id=472321247]
 shape = SubResource("ParedEOForma")
@@ -331,7 +353,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaNorte/Paredes/Oeste" unique_id=853127377]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7295501, 0)
 mesh = SubResource("ParedEOMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_jardin")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaNorte/Paredes/Oeste" unique_id=2031248279]
 shape = SubResource("ParedEOForma")
@@ -354,31 +376,33 @@ semilla = 113
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, 6)
 semilla = 127
 
-[node name="EsqueletoNorte1" parent="Mazmorra/SalaNorte" unique_id=983153296 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, -3)
+[node name="EsqueletoGuerrero" parent="Mazmorra/SalaNorte" unique_id=983153296 instance=ExtResource("25_guerrero")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, 4)
 
 [node name="EsqueletoNorte2" parent="Mazmorra/SalaNorte" unique_id=1024006178 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 4)
 
 [node name="Cofres" type="Node3D" parent="Mazmorra/SalaNorte" unique_id=258076978]
 
 [node name="CofreNorte1" parent="Mazmorra/SalaNorte/Cofres" unique_id=1035694056 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, -5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.47, 0, 0.75)
 recompensa = 2
 
-[node name="CofreNorte2" parent="Mazmorra/SalaNorte/Cofres" unique_id=239942478 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0, 5)
-recompensa = 2
+[node name="BarrilNorte" parent="Mazmorra/SalaNorte" unique_id=1908676887 instance=ExtResource("17_barril")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, 5.1)
 
 [node name="SalaSur" type="Node3D" parent="Mazmorra" unique_id=2027270247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+script = ExtResource("32_lava")
+
+[node name="Decorado" parent="Mazmorra/SalaSur" unique_id=1029817629 instance=ExtResource("41_lava")]
 
 [node name="Piso" type="StaticBody3D" parent="Mazmorra/SalaSur" unique_id=1122210107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaSur/Piso" unique_id=1662145111]
 mesh = SubResource("PisoMalla")
-surface_material_override/0 = ExtResource("1_ar1si")
+surface_material_override/0 = ExtResource("42_lava")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaSur/Piso" unique_id=185418531]
 shape = SubResource("PisoForma")
@@ -391,7 +415,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaSur/Paredes/NorteA" unique_id=626843656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70323586, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_lava")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaSur/Paredes/NorteA" unique_id=1763981654]
 shape = SubResource("ParedNSSegForma")
@@ -402,7 +426,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaSur/Paredes/NorteB" unique_id=975626409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.711123, 0)
 mesh = SubResource("ParedNSSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_lava")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaSur/Paredes/NorteB" unique_id=34672076]
 shape = SubResource("ParedNSSegForma")
@@ -413,7 +437,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaSur/Paredes/Sur" unique_id=950703698]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6732843, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_lava")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaSur/Paredes/Sur" unique_id=1625558676]
 shape = SubResource("ParedNSForma")
@@ -424,7 +448,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaSur/Paredes/Este" unique_id=404253048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70771766, 0)
 mesh = SubResource("ParedEOMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_lava")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaSur/Paredes/Este" unique_id=1924210998]
 shape = SubResource("ParedEOForma")
@@ -435,7 +459,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaSur/Paredes/Oeste" unique_id=707750816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68714595, 0)
 mesh = SubResource("ParedEOMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_lava")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaSur/Paredes/Oeste" unique_id=2078189416]
 shape = SubResource("ParedEOForma")
@@ -459,27 +483,25 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, 6)
 semilla = 239
 
 [node name="EsqueletoSur1" parent="Mazmorra/SalaSur" unique_id=1865754240 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, 0.05, -0.75)
 
-[node name="EsqueletoSur2" parent="Mazmorra/SalaSur" unique_id=1923546629 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 3)
+[node name="EsqueletoPicaro" parent="Mazmorra/SalaSur" unique_id=1923546629 instance=ExtResource("23_picaro")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.05, 3.75)
 
 [node name="BarrilSur" parent="Mazmorra/SalaSur" unique_id=34920969 instance=ExtResource("17_barril")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.744521, 0, 4.9936867)
-armas_al_romper = 1
 
 [node name="Cofres" type="Node3D" parent="Mazmorra/SalaSur" unique_id=555610863]
 
-[node name="CofreSur1" parent="Mazmorra/SalaSur/Cofres" unique_id=114207993 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, 5)
-recompensa = 2
-
 [node name="CofreSur2" parent="Mazmorra/SalaSur/Cofres" unique_id=1241399575 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0, -5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5, 0, -5)
 recompensa = 2
 
 [node name="SalaOeste" type="Node3D" parent="Mazmorra" unique_id=882014369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+script = ExtResource("33_runas")
+
+[node name="Decorado" parent="Mazmorra/SalaOeste" unique_id=390842187 instance=ExtResource("41_runas")]
 
 [node name="Piso" type="StaticBody3D" parent="Mazmorra/SalaOeste" unique_id=800782743]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -487,7 +509,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaOeste/Piso" unique_id=1722291661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0234375, 0, 0)
 mesh = SubResource("PisoMalla")
-surface_material_override/0 = ExtResource("1_ar1si")
+surface_material_override/0 = ExtResource("42_runas")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaOeste/Piso" unique_id=203517575]
 shape = SubResource("PisoForma")
@@ -500,7 +522,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaOeste/Paredes/Norte" unique_id=445163429]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70387506, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_runas")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaOeste/Paredes/Norte" unique_id=1660933747]
 shape = SubResource("ParedNSForma")
@@ -511,7 +533,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaOeste/Paredes/Sur" unique_id=848915640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7061696, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_runas")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaOeste/Paredes/Sur" unique_id=1778025905]
 shape = SubResource("ParedNSForma")
@@ -522,7 +544,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaOeste/Paredes/EsteA" unique_id=1923329923]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70595455, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_runas")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaOeste/Paredes/EsteA" unique_id=1481408688]
 shape = SubResource("ParedEOSegForma")
@@ -533,7 +555,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaOeste/Paredes/EsteB" unique_id=1468976648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7066214, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_runas")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaOeste/Paredes/EsteB" unique_id=684810503]
 shape = SubResource("ParedEOSegForma")
@@ -544,7 +566,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaOeste/Paredes/Oeste" unique_id=469440720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.733341, 0)
 mesh = SubResource("ParedEOMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_runas")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaOeste/Paredes/Oeste" unique_id=1300800782]
 shape = SubResource("ParedEOForma")
@@ -567,11 +589,11 @@ semilla = 311
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, 6)
 semilla = 317
 
-[node name="EsqueletoOeste1" parent="Mazmorra/SalaOeste" unique_id=1544122439 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, -3)
+[node name="EsqueletoMago" parent="Mazmorra/SalaOeste" unique_id=1544122439 instance=ExtResource("24_mago")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.05, 0)
 
 [node name="EsqueletoOeste2" parent="Mazmorra/SalaOeste" unique_id=1754396069 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.05, 4.6)
 
 [node name="CajaRecursosOeste" parent="Mazmorra/SalaOeste" unique_id=870009339 instance=ExtResource("16_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.070176, 0, 4.4541764)
@@ -582,22 +604,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8096485, 0, -4.7525764)
 [node name="Cofres" type="Node3D" parent="Mazmorra/SalaOeste" unique_id=821129229]
 
 [node name="CofreOeste1" parent="Mazmorra/SalaOeste/Cofres" unique_id=454536000 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0, 5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5, 0, 5)
 recompensa = 2
 
-[node name="CofreOeste2" parent="Mazmorra/SalaOeste/Cofres" unique_id=2095584468 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, -5)
-recompensa = 2
+[node name="BarrilOeste" parent="Mazmorra/SalaOeste" unique_id=1110162486 instance=ExtResource("17_barril")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
 
 [node name="SalaEste" type="Node3D" parent="Mazmorra" unique_id=698943275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+script = ExtResource("34_cristal")
+
+[node name="Decorado" parent="Mazmorra/SalaEste" unique_id=624083775 instance=ExtResource("41_cristal")]
 
 [node name="Piso" type="StaticBody3D" parent="Mazmorra/SalaEste" unique_id=1376767082]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Piso" unique_id=1874546581]
 mesh = SubResource("PisoMalla")
-surface_material_override/0 = ExtResource("1_ar1si")
+surface_material_override/0 = ExtResource("42_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Piso" unique_id=691113020]
 shape = SubResource("PisoForma")
@@ -610,7 +634,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Paredes/Norte" unique_id=1195658651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70995665, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Paredes/Norte" unique_id=1790003969]
 shape = SubResource("ParedNSForma")
@@ -621,7 +645,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Paredes/Sur" unique_id=632445629]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70513344, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Paredes/Sur" unique_id=1570625481]
 shape = SubResource("ParedNSForma")
@@ -632,7 +656,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Paredes/EsteA" unique_id=863017878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7027354, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Paredes/EsteA" unique_id=550120286]
 shape = SubResource("ParedEOSegForma")
@@ -643,7 +667,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Paredes/EsteB" unique_id=775870089]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70936966, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Paredes/EsteB" unique_id=1739016176]
 shape = SubResource("ParedEOSegForma")
@@ -654,7 +678,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Paredes/OesteA" unique_id=1611958196]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6971328, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Paredes/OesteA" unique_id=1112920858]
 shape = SubResource("ParedEOSegForma")
@@ -665,7 +689,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaEste/Paredes/OesteB" unique_id=173895737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7064185, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cristal")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaEste/Paredes/OesteB" unique_id=1562871148]
 shape = SubResource("ParedEOSegForma")
@@ -689,37 +713,35 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, 6)
 semilla = 431
 
 [node name="EsqueletoEste1" parent="Mazmorra/SalaEste" unique_id=1634436400 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0.05, -3.2)
 
 [node name="EsqueletoEste2" parent="Mazmorra/SalaEste" unique_id=1224590410 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.05, 3.5)
 
 [node name="CajaRecursosEste" parent="Mazmorra/SalaEste" unique_id=1117088165 instance=ExtResource("16_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.199436, 0, 4.916665)
 
 [node name="BarrilEste" parent="Mazmorra/SalaEste" unique_id=2116868124 instance=ExtResource("17_barril")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5720367, 0, -4.890465)
-armas_al_romper = 1
 
 [node name="Cofres" type="Node3D" parent="Mazmorra/SalaEste" unique_id=81666965]
 
 [node name="CofreEste1" parent="Mazmorra/SalaEste/Cofres" unique_id=544441103 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, 5)
-recompensa = 2
-
-[node name="CofreEste2" parent="Mazmorra/SalaEste/Cofres" unique_id=318028432 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5, 0, -5)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5, 0, 5)
 recompensa = 2
 
 [node name="SalaExtremaEste" type="Node3D" parent="Mazmorra" unique_id=1989875287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+script = ExtResource("35_cripta")
+
+[node name="Decorado" parent="Mazmorra/SalaExtremaEste" unique_id=2043143115 instance=ExtResource("41_cripta")]
 
 [node name="Piso" type="StaticBody3D" parent="Mazmorra/SalaExtremaEste" unique_id=19489032]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Piso" unique_id=165957631]
 mesh = SubResource("PisoMalla")
-surface_material_override/0 = ExtResource("1_ar1si")
+surface_material_override/0 = ExtResource("42_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Piso" unique_id=692134442]
 shape = SubResource("PisoForma")
@@ -732,7 +754,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Paredes/Norte" unique_id=581410176]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74468994, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Paredes/Norte" unique_id=211108494]
 shape = SubResource("ParedNSForma")
@@ -743,7 +765,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Paredes/Sur" unique_id=1611084671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7035756, 0)
 mesh = SubResource("ParedNSMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Paredes/Sur" unique_id=1711109059]
 shape = SubResource("ParedNSForma")
@@ -754,7 +776,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Paredes/EsteA" unique_id=1959167398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74405026, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Paredes/EsteA" unique_id=1302102035]
 shape = SubResource("ParedEOSegForma")
@@ -765,7 +787,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Paredes/EsteB" unique_id=1777652994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7448425, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Paredes/EsteB" unique_id=1099975904]
 shape = SubResource("ParedEOSegForma")
@@ -776,7 +798,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, -3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Paredes/OesteA" unique_id=202554048]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70657086, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Paredes/OesteA" unique_id=1207115911]
 shape = SubResource("ParedEOSegForma")
@@ -787,7 +809,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.25, 1, 3.75)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mazmorra/SalaExtremaEste/Paredes/OesteB" unique_id=637326944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70445347, 0)
 mesh = SubResource("ParedEOSegMalla")
-surface_material_override/0 = SubResource("MuroMat")
+surface_material_override/0 = ExtResource("43_cripta")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mazmorra/SalaExtremaEste/Paredes/OesteB" unique_id=627620462]
 shape = SubResource("ParedEOSegForma")
@@ -811,10 +833,10 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5, 1, 6)
 semilla = 533
 
 [node name="EsqueletoExtremaEste1" parent="Mazmorra/SalaExtremaEste" unique_id=1864071051 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.05, 2.2)
 
 [node name="EsqueletoExtremaEste2" parent="Mazmorra/SalaExtremaEste" unique_id=1087078734 instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.05, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.05, -2.2)
 
 [node name="CajaRecursosExtremaEste" parent="Mazmorra/SalaExtremaEste" unique_id=1797875242 instance=ExtResource("16_caja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.095745, 0, -2.7229125)
@@ -822,12 +844,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.095745, 0, -2.7229125)
 [node name="Cofres" type="Node3D" parent="Mazmorra/SalaExtremaEste" unique_id=1611702333]
 
 [node name="CofreExtremaEste1" parent="Mazmorra/SalaExtremaEste/Cofres" unique_id=17512730 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0, 5)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5, 0, 5)
 recompensa = 2
 
-[node name="CofreExtremaEste2" parent="Mazmorra/SalaExtremaEste/Cofres" unique_id=550456326 instance=ExtResource("20_cofre")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5, 0, -5)
-recompensa = 2
+[node name="BarrilExtremaEste" parent="Mazmorra/SalaExtremaEste" unique_id=1578376799 instance=ExtResource("17_barril")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
 
 [node name="Pasillos" type="Node3D" parent="Mazmorra" unique_id=992361665]
 
@@ -1122,6 +1143,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49445724, 0.15, 5.836708)
 [node name="EsqueletoJefe8" parent="Mazmorra/SalaJefe" unique_id=1520495974 instance=ExtResource("15_esq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5986443, 0.20000002, 3.232686)
 
+[node name="BarrilJefe1" parent="Mazmorra/SalaJefe" unique_id=376032792 instance=ExtResource("17_barril")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -7)
+
+[node name="CofreJefe" parent="Mazmorra/SalaJefe" unique_id=1698352587 instance=ExtResource("20_cofre")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7, 0, 7)
+recompensa = 2
+
+[node name="Puertas" type="Node3D" parent="Mazmorra" unique_id=345677026]
+
+[node name="PuertaNorte" type="StaticBody3D" parent="Mazmorra/Puertas" unique_id=1155377774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.75)
+script = ExtResource("21_puerta")
+nombre_sala = "la Sala Norte"
+sala_requerida = NodePath("../../SalaCentral")
+nombre_requisito = "la Sala Central"
+
+[node name="PuertaSur" type="StaticBody3D" parent="Mazmorra/Puertas" unique_id=1177589677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.75)
+script = ExtResource("21_puerta")
+orden = 2
+nombre_sala = "la Sala Sur"
+sala_requerida = NodePath("../../SalaNorte")
+nombre_requisito = "la Sala Norte"
+
+[node name="PuertaOeste" type="StaticBody3D" parent="Mazmorra/Puertas" unique_id=1040592190]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.75, 0, 0)
+script = ExtResource("21_puerta")
+orden = 3
+nombre_sala = "la Sala Oeste"
+sala_requerida = NodePath("../../SalaSur")
+nombre_requisito = "la Sala Sur"
+
+[node name="PuertaEste" type="StaticBody3D" parent="Mazmorra/Puertas" unique_id=640497023]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.75, 0, 0)
+script = ExtResource("21_puerta")
+orden = 4
+nombre_sala = "la Sala Este"
+sala_requerida = NodePath("../../SalaOeste")
+nombre_requisito = "la Sala Oeste"
+
+[node name="PuertaExtrema" type="StaticBody3D" parent="Mazmorra/Puertas" unique_id=1539761256]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 33.75, 0, 0)
+script = ExtResource("21_puerta")
+orden = 5
+nombre_sala = "la Sala Extrema"
+sala_requerida = NodePath("../../SalaEste")
+nombre_requisito = "la Sala Este"
+
+[node name="PuertaJefe" type="StaticBody3D" parent="Mazmorra/Puertas" unique_id=930471608]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 53.76, 0, 0)
+script = ExtResource("21_puerta")
+orden = 6
+nombre_sala = "la Sala del Jefe"
+sala_requerida = NodePath("../../SalaExtremaEste")
+nombre_requisito = "la Sala Extrema"
+es_jefe = true
+
 [node name="Disparador" type="Area3D" parent="." unique_id=171483001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4.9)
 collision_layer = 0
@@ -1161,6 +1239,11 @@ margin = 0.3
 
 [node name="Camera3D" type="Camera3D" parent="PivoteCamara/SpringArm3D" unique_id=903305812]
 
+[node name="ParedesTransparentes" type="Node" parent="." unique_id=472611373 node_paths=PackedStringArray("camara", "objetivo")]
+script = ExtResource("21_paredes")
+camara = NodePath("../PivoteCamara/SpringArm3D/Camera3D")
+objetivo = NodePath("../Personaje")
+
 [node name="Personaje" type="CharacterBody3D" parent="." unique_id=1465553144 node_paths=PackedStringArray("camara")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 collision_layer = 8
@@ -1194,74 +1277,5 @@ sistema_eventos = NodePath("../../SistemaEventos")
 script = ExtResource("13_hud")
 salud = NodePath("../Personaje/Salud")
 
-[node name="Puertas" type="Node3D" parent="Mazmorra"]
-
-[node name="PuertaNorte" type="StaticBody3D" parent="Mazmorra/Puertas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.75)
-script = ExtResource("21_puerta")
-sala_requerida = NodePath("../../SalaCentral")
-nombre_requisito = "la Sala Central"
-orden = 1
-nombre_sala = "la Sala Norte"
-
-[node name="PuertaSur" type="StaticBody3D" parent="Mazmorra/Puertas"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.75)
-script = ExtResource("21_puerta")
-sala_requerida = NodePath("../../SalaNorte")
-nombre_requisito = "la Sala Norte"
-orden = 2
-nombre_sala = "la Sala Sur"
-
-[node name="PuertaOeste" type="StaticBody3D" parent="Mazmorra/Puertas"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -13.75, 0, 0)
-script = ExtResource("21_puerta")
-sala_requerida = NodePath("../../SalaSur")
-nombre_requisito = "la Sala Sur"
-orden = 3
-nombre_sala = "la Sala Oeste"
-
-[node name="PuertaEste" type="StaticBody3D" parent="Mazmorra/Puertas"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 13.75, 0, 0)
-script = ExtResource("21_puerta")
-sala_requerida = NodePath("../../SalaOeste")
-nombre_requisito = "la Sala Oeste"
-orden = 4
-nombre_sala = "la Sala Este"
-
-[node name="PuertaExtrema" type="StaticBody3D" parent="Mazmorra/Puertas"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 33.75, 0, 0)
-script = ExtResource("21_puerta")
-sala_requerida = NodePath("../../SalaEste")
-nombre_requisito = "la Sala Este"
-orden = 5
-nombre_sala = "la Sala Extrema"
-
-[node name="PuertaJefe" type="StaticBody3D" parent="Mazmorra/Puertas"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 53.76, 0, 0)
-script = ExtResource("21_puerta")
-sala_requerida = NodePath("../../SalaExtremaEste")
-nombre_requisito = "la Sala Extrema"
-orden = 6
-nombre_sala = "la Sala del Jefe"
-es_jefe = true
-
-[node name="EsqueletoCentral1" parent="Mazmorra/SalaCentral" instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.05, -2.5)
-
-[node name="EsqueletoCentral2" parent="Mazmorra/SalaCentral" instance=ExtResource("15_esq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.05, -2.5)
-
-[node name="SistemaPuertas" type="Node" parent="."]
+[node name="SistemaPuertas" type="Node" parent="." unique_id=2104208380]
 script = ExtResource("22_sispuertas")
-
-[node name="BarrilJefe1" parent="Mazmorra/SalaJefe" instance=ExtResource("17_barril")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -7)
-
-[node name="BarrilJefe2" parent="Mazmorra/SalaJefe" instance=ExtResource("17_barril")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -7)
-
-[node name="BarrilJefe3" parent="Mazmorra/SalaJefe" instance=ExtResource("17_barril")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 7)
-
-[node name="BarrilJefe4" parent="Mazmorra/SalaJefe" instance=ExtResource("17_barril")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 7)

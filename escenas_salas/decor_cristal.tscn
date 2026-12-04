@@ -1,0 +1,556 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.6235, 0.8471, 0.9412, 1)
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+top_radius = 0.42
+bottom_radius = 0.5
+height = 0.25
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3"]
+radius = 0.42
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5"]
+top_radius = 0
+bottom_radius = 0.26
+height = 0.95
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6"]
+top_radius = 0
+bottom_radius = 0.15
+height = 0.55
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+albedo_color = Color(0.3529, 0.902, 1, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.3529, 0.902, 1, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15"]
+albedo_color = Color(0.7137, 0.902, 0.9804, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.7137, 0.902, 0.9804, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16"]
+albedo_color = Color(0.4353, 0.6588, 0.8, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17"]
+albedo_color = Color(0.949, 0.9804, 1, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_18"]
+top_radius = 0
+bottom_radius = 0.2721
+height = 1.4991
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_19"]
+top_radius = 0
+bottom_radius = 0.2813
+height = 0.7524
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21"]
+top_radius = 0
+bottom_radius = 0.237
+height = 0.6521
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_23"]
+top_radius = 0
+bottom_radius = 0.3178
+height = 1.2579
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_25"]
+top_radius = 0
+bottom_radius = 0.2567
+height = 0.6764
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_27"]
+top_radius = 0
+bottom_radius = 0.2849
+height = 0.9605
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_29"]
+top_radius = 0
+bottom_radius = 0.3731
+height = 0.7284
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_31"]
+top_radius = 0
+bottom_radius = 0.2801
+height = 0.6981
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_33"]
+top_radius = 0
+bottom_radius = 0.283
+height = 0.9659
+radial_segments = 5
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_35"]
+radius = 0.7
+height = 0.7
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="SphereMesh_36"]
+radius = 0.45
+height = 0.45
+radial_segments = 10
+rings = 5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_44"]
+top_radius = 0.1
+bottom_radius = 0
+height = 0.5
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_45"]
+top_radius = 0.1
+bottom_radius = 0
+height = 0.65
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_47"]
+top_radius = 0.1
+bottom_radius = 0
+height = 0.8
+radial_segments = 4
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_49"]
+top_radius = 0.1
+bottom_radius = 0
+height = 0.95
+radial_segments = 4
+rings = 1
+
+[node name="Decorado" type="Node3D"]
+
+[node name="Cristal0" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -2)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal0"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal0/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_4")
+
+[node name="Cristal1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -2)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal1"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal1/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_7")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_7")
+
+[node name="Cristal2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -2)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal2"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal2/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_8")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_8")
+
+[node name="Cristal3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal3"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal3/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_9")
+
+[node name="Cristal4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal4"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal4/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_10")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_10")
+
+[node name="Cristal5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal5"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal5/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_11")
+
+[node name="Cristal6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 2)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal6"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal6/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_12")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_12")
+
+[node name="Cristal7" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 2)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal7"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal7/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_13")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_13")
+
+[node name="Cristal8" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 2)
+
+[node name="Pedestal" type="MeshInstance3D" parent="Cristal8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Colision" type="StaticBody3D" parent="Cristal8"]
+
+[node name="Colision" type="CollisionShape3D" parent="Cristal8/Colision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("CylinderShape3D_3")
+
+[node name="Punta" type="MeshInstance3D" parent="Cristal8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CylinderMesh_5")
+material_override = SubResource("StandardMaterial3D_14")
+
+[node name="PuntaMenor" type="MeshInstance3D" parent="Cristal8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.55, 0.1)
+mesh = SubResource("CylinderMesh_6")
+material_override = SubResource("StandardMaterial3D_14")
+
+[node name="Hielo" type="Node3D" parent="."]
+
+[node name="Estalagmita" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.7496, -5.55)
+mesh = SubResource("CylinderMesh_18")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Estalagmita_20" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.05, 0.3762, 5.55)
+mesh = SubResource("CylinderMesh_19")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_22" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 0.326, -5.55)
+mesh = SubResource("CylinderMesh_21")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_24" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.6289, 5.55)
+mesh = SubResource("CylinderMesh_23")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Estalagmita_26" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3382, -5.55)
+mesh = SubResource("CylinderMesh_25")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_28" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.4802, 5.55)
+mesh = SubResource("CylinderMesh_27")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_30" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 0.3642, -5.55)
+mesh = SubResource("CylinderMesh_29")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Estalagmita_32" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0.3491, 5.55)
+mesh = SubResource("CylinderMesh_31")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Estalagmita_34" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.4829, -5.55)
+mesh = SubResource("CylinderMesh_33")
+material_override = SubResource("StandardMaterial3D_16")
+
+[node name="Nieve" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -2.4)
+mesh = SubResource("SphereMesh_35")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_37" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, -2.15)
+mesh = SubResource("SphereMesh_36")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_38" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -3.2)
+mesh = SubResource("SphereMesh_35")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_39" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, -2.95)
+mesh = SubResource("SphereMesh_36")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_40" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 2.6)
+mesh = SubResource("SphereMesh_35")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_41" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 0, 2.85)
+mesh = SubResource("SphereMesh_36")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_42" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 3.2)
+mesh = SubResource("SphereMesh_35")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Nieve_43" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, 3.45)
+mesh = SubResource("SphereMesh_36")
+material_override = SubResource("StandardMaterial3D_17")
+
+[node name="Carambano" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.75, -5.9)
+mesh = SubResource("CylinderMesh_44")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_46" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 2.675, -5.9)
+mesh = SubResource("CylinderMesh_45")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_48" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 2.6, -5.9)
+mesh = SubResource("CylinderMesh_47")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_50" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.525, -5.9)
+mesh = SubResource("CylinderMesh_49")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_51" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 2.75, -5.9)
+mesh = SubResource("CylinderMesh_44")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_52" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.675, -5.9)
+mesh = SubResource("CylinderMesh_45")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_53" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.6, -5.9)
+mesh = SubResource("CylinderMesh_47")
+material_override = SubResource("StandardMaterial3D_15")
+
+[node name="Carambano_54" type="MeshInstance3D" parent="Hielo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.525, -5.9)
+mesh = SubResource("CylinderMesh_49")
+material_override = SubResource("StandardMaterial3D_15")
