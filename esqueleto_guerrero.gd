@@ -109,6 +109,7 @@ func _cargar_sismo() -> void:
 
 
 func _golpear_suelo() -> void:
+	Sonidos.reproducir_area(global_position + Vector3(0, 0.2, 0))
 	aturdido = 0.0   # la carga ya cumplió su función: que no se congele tras el sísmico
 	_plantado = 0.0
 	if _anillo != null:

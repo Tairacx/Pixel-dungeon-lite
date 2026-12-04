@@ -110,6 +110,7 @@ func _empezar_aviso(rafaga: bool) -> void:
 
 
 func _lanzar_pendiente() -> void:
+	Sonidos.reproducir_hechizo(global_position + Vector3(0, 1.2, 0))
 	if _pendiente_rafaga:
 		_ráfaga()
 	else:

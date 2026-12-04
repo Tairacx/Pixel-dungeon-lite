@@ -80,6 +80,8 @@ func _recoger(pj: Node3D) -> void:
 	_recogido = true
 	set_deferred("monitoring", false)
 	var texto := _aplicar(pj)
+	# El botín de cofres, cajas y barriles suena al recogerse, no al aparecer.
+	Sonidos.reproducir_recogida(global_position)
 	recogido.emit(pj)
 	_avisar_hud(texto)
 	_desaparecer()

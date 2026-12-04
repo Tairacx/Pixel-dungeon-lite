@@ -40,6 +40,7 @@ collision_layer = 0
 collision_mask = 8
 script = ExtResource("4_garra")
 danio = 0.5
+suena_impacto = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Garra"]
 shape = SubResource("SphereShape3D_garra")

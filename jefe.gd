@@ -217,7 +217,8 @@ func _en_dash(delta: float) -> void:
 	# Revalidación: el héroe pudo cubrirse durante el aviso.
 	if not _golpe_dash and _distancia() <= 2.0 and hay_linea_de_vision():
 		_golpe_dash = true
-		_danar_heroe(danio_embestida)
+		if _danar_heroe(danio_embestida):
+			Sonidos.reproducir_embestida(objetivo.global_position + Vector3(0, 0.6, 0))
 	if _t_dash <= 0.0:
 		_fin_ataque()
 
@@ -229,10 +230,14 @@ func _empezar_dash() -> void:
 		return
 	_t_dash = duracion_embestida
 	_golpe_dash = false
+	var garra = get_node_or_null("Garra")
+	if garra != null:
+		garra.sonido_embestida = true   # si la Garra conecta, suena el puñetazo
 	basis = Basis.looking_at(_dir_dash)
 
 
 func _lanzar_lluvia() -> void:
+	Sonidos.reproducir_hechizo(global_position + Vector3(0, 1.4, 0))
 	var fase := _fase()
 	var base := _hacia_heroe()
 	if base == Vector3.ZERO:
@@ -290,6 +295,7 @@ func _crear_anillo_onda() -> void:
 
 
 func _golpear_onda() -> void:
+	Sonidos.reproducir_area(global_position + Vector3(0, 0.2, 0))
 	if _onda != null:
 		_onda.visible = false
 	# Revalidación: si se cubrió durante el aviso del anillo, no le pega.
@@ -301,6 +307,9 @@ func _golpear_onda() -> void:
 func _fin_ataque() -> void:
 	_patron = Patron.NINGUNO
 	_rondas += 1
+	var garra = get_node_or_null("Garra")
+	if garra != null:
+		garra.sonido_embestida = false
 	_espera = tiempos_entre_disparos[mini(_fase(), tiempos_entre_disparos.size() - 1)]
 	_t_reposo = randf_range(tiempo_reposo_min, tiempo_reposo_max)
 	var f := _fase()
@@ -345,12 +354,13 @@ func _latido_fase() -> void:
 	t.tween_property(luz, "light_energy", _energia_luz, 0.35)
 
 
-func _danar_heroe(cantidad: float) -> void:
+func _danar_heroe(cantidad: float) -> bool:
 	if objetivo == null:
-		return
+		return false
 	var salud = objetivo.get_node_or_null("Salud")
 	if salud != null:
-		salud.recibir_danio(cantidad, global_position)
+		return salud.recibir_danio(cantidad, global_position)
+	return false
 
 
 func _umbral_curacion() -> int:

@@ -25,7 +25,7 @@ y un arma de ejemplo en la sala central.
 2. El contenedor resta vida. Si llega a 0, se rompe: tira escombros, suelta los objetos
    configurados y avisa al `SistemaEventos` para que haga el destello de luz.
 3. Los objetos caen alrededor, flotan y giran. Cuando el héroe se acerca a 2.2 m, se
-   acercan solos. Al tocarlos, aplican su efecto y desaparecen.
+   acercan solos. Al tocarlos, aplican su efecto, suenan y desaparecen.
 4. El HUD muestra un aviso breve: `+1 corazón de vida`, `Espada mejorada · daño 2`, etc.
 
 ## Ajustes en el Inspector

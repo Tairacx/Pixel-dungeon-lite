@@ -100,6 +100,7 @@ func _lanzarse() -> void:
 	var garra = get_node_or_null("Garra")
 	if garra != null:
 		garra.danio = 1.0            # embistiendo pega un corazón entero
+		garra.sonido_embestida = true
 	if _luz_aviso != null:
 		_luz_aviso.visible = false
 
@@ -109,6 +110,7 @@ func _terminar_embestida() -> void:
 	var garra = get_node_or_null("Garra")
 	if garra != null:
 		garra.danio = 0.5            # vuelve al daño normal
+		garra.sonido_embestida = false
 	if _luz_aviso != null:
 		_luz_aviso.visible = false
 	if _dist_min > distancia_golpe:

@@ -91,6 +91,8 @@ func _abrir() -> void:
 		Recompensa.CORAZON:
 			if not _abrir_corazon(pj):
 				return
+			# Cura al instante: no hay objeto que recoger, así que suena al abrir.
+			Sonidos.reproducir_recogida(global_position + Vector3(0, 0.6, 0))
 		Recompensa.ATAQUE:
 			_abrir_arma(pj)   # antes daba daño extra: ahora suelta la espada
 		Recompensa.ARMA:
@@ -118,7 +120,9 @@ func _abrir_arma(pj: Node3D) -> void:
 	# Si la espada ya está al máximo, el arma no serviría: cambia por vida.
 	var apuntar := pj.get_node_or_null("Apuntar")
 	if apuntar != null and apuntar.has_method("al_maximo") and apuntar.al_maximo():
-		_abrir_corazon(pj)
+		if _abrir_corazon(pj):
+			# Cura al instante: suena igual que abrir un cofre de corazón.
+			Sonidos.reproducir_recogida(global_position + Vector3(0, 0.6, 0))
 		return
 	var padre := get_parent()
 	if padre == null:
